@@ -35,6 +35,8 @@ statuses in the user-story folders.
 
 - Describe one user outcome per file.
 - Keep acceptance criteria observable and testable.
+- Set priority to High, Medium, or Low when known; use TBD until the story is
+  prioritized.
 - Include only constraints that matter to the outcome. Do not prescribe
   implementation details unless they are required.
 - Record open questions and blockers instead of guessing.

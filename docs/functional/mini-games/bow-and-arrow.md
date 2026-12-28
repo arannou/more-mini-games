@@ -133,3 +133,24 @@ In summary: Bow and Arrow is more than a simple balloon-popping game. Its two in
 For our remake, we will get rid of the classic windows style and get more modern.
 We could also add levels.
 The controls must be compatible with smartphone controls (eventually 2 buttons to press with 1 or 2 thumbs)
+
+## Points
+Each red balloon poped gives +5 points.
+Poping a yellow balloon looses -30 points.
+Popping a butterfly bubble is +30 points.
+At the end of a level, a bonus is granted of +10 points for each remaining arrow in your bag.
+
+## More info
+Score cannot go under zero.
+You loose if you are out of arrows.
+You can shoot an arrow even if the previous one is still in the air.
+When you succesfully complete a level, arrows are added to your bag up to 15.
+A level is marked succeed after the last target animation is over.
+No target ever overlap another.
+
+## Targets
+In level 1 and 2, red ballons move only up, at slow static speed. Once they reach the top, they are not visible for 2 seconds then appear again from the bottom, on the same X-axis.
+In level 2, yellow ballons move with the same logic but at different speeds.
+When a ballon is poped, it sprites becomes a flat ballon and slowly falls down.
+In level 3, butterfly bubbles are gdoing up and down, bouncing on the top and bottom borders of the playing area. When the bubble is popped, the bubble disapear and the butterfly flies away in top-right diagonal. 
+In level 4, slimes are movin from right to left at slow speed. When hit, they disappear.

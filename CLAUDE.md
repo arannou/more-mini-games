@@ -57,6 +57,7 @@ exist.
 - Write studies and technical documentation under `docs/technical/`.
   Research studies belong in `docs/technical/studies/`. Follow
   `docs/technical/README.md`.
+- Whenever you have a question or need a decision, white it in a dated Markdown file under `docs/decisions`. Each decision file is a list of numeroted questions with an empty slot "Anwser: "
 - Do not overwrite an existing report. Use the documented suffix when a same
   type of report already exists for that date.
 

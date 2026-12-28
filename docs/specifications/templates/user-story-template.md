@@ -1,7 +1,7 @@
 # MG-XXX — <Short title>
 
 **Status:** Backlog
-**Priority:** <High | Medium | Low>
+**Priority:** <High | Medium | Low | TBD>
 
 ## User story
 
