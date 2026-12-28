@@ -1,0 +1,303 @@
+.baa {
+  --baa-ink: #17303f;
+  display: grid;
+  grid-template: 'bar' auto 'field' minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: var(--baa-ink);
+  color: #f5f9fb;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.baa:focus {
+  outline: none;
+}
+
+.baa :focus-visible {
+  outline-color: #ffffff;
+}
+
+.baa-bar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  white-space: nowrap;
+}
+
+.baa-bar strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.baa-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.baa-arrows strong {
+  min-width: 1.3em;
+}
+
+.baa-arrow-marks {
+  display: flex;
+  gap: 4px;
+}
+
+.baa-arrow-marks i {
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #ff8c8c;
+}
+
+.baa-arrow-marks .is-used {
+  opacity: 0.25;
+}
+
+.baa-menu-button {
+  flex: none;
+  min-width: 4.5rem;
+  min-height: 3rem;
+  border: 1px solid #7f9aaa;
+  border-radius: 0.75rem;
+  background: #28485b;
+  font-weight: 600;
+}
+
+.baa-menu-button:focus-visible {
+  outline-offset: -5px;
+}
+
+.baa-field {
+  grid-area: field;
+  display: grid;
+  place-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  cursor: ns-resize;
+}
+
+.baa-stage {
+  overflow: hidden;
+}
+
+.baa-stage canvas {
+  display: block;
+  /* The canvas has more pixels than this on dense screens. */
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Touch, upright: controls below the play area. */
+
+.baa-touch {
+  grid-template:
+    'bar bar' auto
+    'field field' minmax(0, 125vw)
+    'move actions' minmax(12rem, 1fr)
+    / minmax(0, 1fr) auto;
+}
+
+.baa-move {
+  grid-area: move;
+  display: grid;
+  place-items: center;
+  margin: 0.75rem;
+  border: 2px dashed #7f9aaa;
+  border-radius: 1rem;
+  touch-action: none;
+}
+
+.baa-move-hint {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.baa-move-hint::before,
+.baa-move-hint::after {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border: solid currentcolor;
+  border-width: 3px 0 0 3px;
+  transform: rotate(45deg);
+}
+
+.baa-move-hint::after {
+  transform: rotate(225deg);
+}
+
+.baa-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 0;
+}
+
+.baa-load,
+.baa-shoot {
+  flex: none;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  font-weight: 700;
+  touch-action: none;
+}
+
+.baa-load {
+  width: 4rem;
+  height: 4rem;
+  background: #1f6f9f;
+}
+
+.baa-shoot {
+  width: 7rem;
+  height: 7rem;
+  background: #b3261e;
+  font-size: 1.25rem;
+}
+
+.baa-load[aria-disabled='true'],
+.baa-shoot[aria-disabled='true'] {
+  border-color: #7f9aaa;
+  background: #28485b;
+  color: #d5e0e7;
+}
+
+.baa-shoot.is-held {
+  transform: scale(0.94);
+}
+
+/* Touch, sideways: thumbs on both sides of the play area. */
+
+@media (orientation: landscape) {
+  .baa-touch {
+    grid-template:
+      'bar bar' auto
+      'field actions' minmax(0, 1fr)
+      / minmax(0, 1fr) auto;
+  }
+
+  .baa-move {
+    grid-area: field;
+    z-index: 1;
+    place-items: end start;
+    width: 45%;
+    margin: 0;
+    padding: 0.5rem;
+    border: 0;
+  }
+
+  .baa-move-hint {
+    padding: 0.4rem 0.5rem;
+    border-radius: 0.75rem;
+    background: rgb(23 48 63 / 60%);
+    font-size: 0.875rem;
+  }
+
+  /* Here the hint lies over the play area, where it could cover the archer. */
+  .baa-move.was-used .baa-move-hint {
+    visibility: hidden;
+  }
+
+  .baa-actions {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 62rem) {
+  .baa-level-name {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .baa-level {
+    display: none;
+  }
+
+  .baa-arrow-marks {
+    gap: 2px;
+  }
+
+  .baa-arrow-marks i {
+    width: 3px;
+  }
+}
+
+/* The number of arrows is enough where the marks do not fit. */
+@media (max-width: 23rem) {
+  .baa-arrow-marks {
+    display: none;
+  }
+}
+
+.baa-dialog {
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 1rem);
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #1f2a33;
+  text-align: center;
+  white-space: normal;
+}
+
+.baa-dialog::backdrop {
+  background: rgb(15 32 43 / 60%);
+}
+
+.baa-dialog h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.baa-dialog-body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.baa-dialog p {
+  margin: 0;
+}
+
+.baa-dialog .baa-final-score {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.baa-button {
+  min-height: 3rem;
+  border: 2px solid #1c6390;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #1c6390;
+  font-weight: 700;
+}
+
+.baa-button-main {
+  background: #1c6390;
+  color: #ffffff;
+}
+
+.baa-dialog :focus-visible {
+  outline: 3px solid #1f2a33;
+  outline-offset: 2px;
+}

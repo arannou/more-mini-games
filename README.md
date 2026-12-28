@@ -5,10 +5,9 @@ packaged for iOS and Android with Capacitor.
 
 ## Current state
 
-This repository currently contains project guidance but no application source,
-`package.json`, lockfile, or configured Capacitor platform. The stack guidance
-describes conventions for future work; it does not mean the app has been
-scaffolded or built.
+The web app runs in the browser, with one playable game: level 1 of Bow and
+arrow, played with a mouse or on a touch screen. Scores are not saved. No
+Capacitor platform is configured yet, so there is no iOS or Android build.
 
 ## Project guidance
 
@@ -20,6 +19,7 @@ scaffolded or built.
   one-user-story-per-file workflow and include a template and example.
 - [Reviews](./docs/reviews/README.md) define dated code and sprint review
   summaries.
+- [Decisions](./docs/decisions/) list open questions waiting for an answer.
 - [Bug records](./docs/bugs/README.md) define how to record confirmed bugs.
 - [Phaser development skill](./.claude/skills/phaser-game-development/SKILL.md)
   covers gameplay and scene work.
@@ -28,19 +28,24 @@ scaffolded or built.
 
 ## Getting started
 
-No runnable app scripts are present yet. Once the app scaffold is added:
+You need npm and a Node.js version accepted by `engines` in `package.json`
+(22.12 or later in the 22 line, 24, or 26 and later).
 
-1. Check the `package.json` engines and scripts and use the repository's
-   package manager and lockfile.
-2. Install dependencies with the package manager's reproducible install
-   command when a lockfile is checked in.
-3. Run only scripts that exist in the manifest. Typical tasks are web
-   development, type-checking, tests, and a production build.
-4. Configure Capacitor's `webDir` to the actual web build output, then add and
-   synchronize only the native platforms the project supports.
+```sh
+npm ci
+npm run dev
+```
 
-Do not copy example commands from other projects as if they were configured
-here.
+| Script              | What it does                                    |
+| ------------------- | ----------------------------------------------- |
+| `npm run dev`       | Starts the development server                   |
+| `npm test`          | Runs the unit tests once                        |
+| `npm run typecheck` | Checks the types                                |
+| `npm run build`     | Checks the types, then builds the app in `dist` |
+
+To add a game, describe it with a `GameDefinition` and list it in
+`src/games/registry.ts`. See the
+[architecture notes](./docs/technical/architecture.md).
 
 ## Documentation and agent commands
 

@@ -1,6 +1,6 @@
 # MG-003 — Play Bow and Arrow level 1
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -18,21 +18,21 @@ Source: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md)
 
 ## Acceptance criteria
 
-- [ ] Given level 1 starts, then 15 red balloons appear in a horizontal row
+- [x] Given level 1 starts, then 15 red balloons appear in a horizontal row
   near the top and rise over time.
-- [ ] Given level 1 starts, then the player has 15 arrows and can see how many
+- [x] Given level 1 starts, then the player has 15 arrows and can see how many
   remain.
-- [ ] Given a balloon leaves the top of the play area, then it reappears at the
+- [x] Given a balloon leaves the top of the play area, then it reappears at the
   bottom.
-- [ ] Given the player has an arrow, when they load it, draw the bow, adjust
+- [x] Given the player has an arrow, when they load it, draw the bow, adjust
   the archer's vertical position, and release, then an arrow is fired.
-- [ ] Given an arrow travels through more than one balloon, then it can pop
+- [x] Given an arrow travels through more than one balloon, then it can pop
   each balloon it hits.
-- [ ] Given all 15 balloons are popped, then the level is completed and unused
+- [x] Given all 15 balloons are popped, then the level is completed and unused
   arrows earn bonus points.
-- [ ] Given the player runs out of arrows before popping all 15 balloons, then
+- [x] Given the player runs out of arrows before popping all 15 balloons, then
   the level ends.
-- [ ] On a smartphone, the player can load, draw, adjust aim, and fire using
+- [x] On a smartphone, the player can load, draw, adjust aim, and fire using
   touch input without a physical mouse.
 
 ## Constraints

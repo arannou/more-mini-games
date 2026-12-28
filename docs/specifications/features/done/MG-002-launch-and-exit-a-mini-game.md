@@ -1,6 +1,6 @@
 # MG-002 — Launch and exit a mini-game
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -19,11 +19,11 @@ Source: [Product overview](../../../functional/product.md)
 
 ## Acceptance criteria
 
-- [ ] Given a playable game's detail page is open, when the player chooses
+- [x] Given a playable game's detail page is open, when the player chooses
   Play, then that game starts and takes the available screen.
-- [ ] Given a game is running, when the player opens its in-game menu and
+- [x] Given a game is running, when the player opens its in-game menu and
   chooses to quit, then the game ends and the main collection is shown.
-- [ ] Given a game is running, then the way to quit it is available from its
+- [x] Given a game is running, then the way to quit it is available from its
   in-game menu.
 
 ## Constraints
