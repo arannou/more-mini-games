@@ -14,8 +14,13 @@ scaffolded or built.
 
 - [Project instructions](./CLAUDE.md) define the stack, implementation
   boundaries, and safety rules.
-- [Architecture notes](./docs/architecture.md) describe the intended separation
-  between game rules, Phaser, the web shell, and native integrations.
+- [Technical documentation](./docs/technical/README.md) contains architecture
+  notes and studies.
+- [Feature specifications](./docs/specifications/README.md) explain the
+  one-user-story-per-file workflow and include a template and example.
+- [Reviews](./docs/reviews/README.md) define dated code and sprint review
+  summaries.
+- [Bug records](./docs/bugs/README.md) define how to record confirmed bugs.
 - [Phaser development skill](./.claude/skills/phaser-game-development/SKILL.md)
   covers gameplay and scene work.
 - [Capacitor integration skill](./.claude/skills/capacitor-native-integration/SKILL.md)
@@ -43,7 +48,10 @@ Claude Code guidance is in `CLAUDE.md` and `.claude/`. Available project
 commands are:
 
 - `/implement <specification>` — implement a scoped game or platform task.
-- `/review [base branch] [specification]` — review changes without editing.
+- `/review [base branch] [specification]` — review changes and write a dated
+  summary under `docs/reviews/`.
+- `/sprint-review <period or label>` — summarize sprint evidence in a dated
+  file under `docs/reviews/`.
 - `/mobile-smoke-test <platform>` — follow a manual mobile validation checklist
   for an already-configured platform.
 

@@ -35,6 +35,31 @@ exist.
 5. Add or update focused tests for behavior that changes.
 6. Run the smallest relevant checks available and report results honestly.
 
+## Feature specifications
+
+- Store feature user stories in `docs/specifications/features/`, grouped by
+  status.
+- Keep exactly one user story (US) in each Markdown file. Use the template at
+  `docs/specifications/templates/user-story-template.md`.
+- Read `docs/specifications/README.md` for naming, status, and workflow rules.
+- Use `docs/specifications/examples/` as format guidance only; example stories
+  are not approved product requirements.
+
+## Documentation rules
+
+- Save every code review and sprint review summary in a dated Markdown file
+  under `docs/reviews/`. Follow `docs/reviews/README.md`; do not put sprint
+  reviews in a separate folder.
+- Add each confirmed, newly discovered bug as its own record under
+  `docs/bugs/`, following `docs/bugs/README.md`. Link the bug record from the
+  related review when applicable. Do not create bug records for guesses or
+  duplicate existing bugs.
+- Write studies and technical documentation under `docs/technical/`.
+  Research studies belong in `docs/technical/studies/`. Follow
+  `docs/technical/README.md`.
+- Do not overwrite an existing report. Use the documented suffix when a same
+  type of report already exists for that date.
+
 ## Phaser and game code
 
 - Keep each scene focused on a game flow or screen. Share durable game state
