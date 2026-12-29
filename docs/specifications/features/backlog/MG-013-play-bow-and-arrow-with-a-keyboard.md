@@ -17,7 +17,9 @@ operates the menus, but cannot aim or shoot.
 Source: [Decisions of 2026-12-28](../../../decisions/2026-12-28-first-playable-slice.md),
 question 6, and
 [decisions of 2026-12-29](../../../decisions/2026-12-29-levels-and-keyboard.md),
-question 2
+question 2, and
+[later decisions of the same day](../../../decisions/2026-12-29-ci-builds-and-keyboard-menu.md),
+question 1
 
 ## Acceptance criteria
 
@@ -30,6 +32,8 @@ question 2
   drawn, and when Space is released, then the arrow is fired.
 - [ ] Given the bow is drawn, when the player presses the Up or Down arrow
   key, then the archer moves while the bow stays drawn.
+- [ ] Given a level is being played, when the player presses M or Escape, then the
+  menu opens.
 - [ ] Given the bow is drawn with the keyboard, when the menu opens or the
   window loses focus, then no arrow is fired and no key stays held.
 - [ ] Given the game's detail page is open, then the keyboard controls are
@@ -38,8 +42,9 @@ question 2
 ## Constraints
 
 - Mouse and touch controls keep working as they do now.
-- Space opens the menu today. It now shoots instead, so the menu needs another
-  key, and the controls shown on the detail page must change to match.
+- Space opens the menu today. It now shoots instead, so M and Escape
+  replace it, and the controls shown on the detail page must change to match.
+- Escape keeps closing the menu when it is open.
 - Space must keep pressing the focused button in menus and dialogs, without
   shooting.
 
@@ -50,6 +55,4 @@ question 2
 
 ## Open questions
 
-- Which key opens the menu, now that Space shoots? Asked in the
-  [decisions of 2026-12-29](../../../decisions/2026-12-29-ci-builds-and-keyboard-menu.md),
-  question 1.
+- None

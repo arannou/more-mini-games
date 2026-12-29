@@ -19,8 +19,8 @@ question 9), so its hosting is one of the candidates.
 
 - [ ] Given the study is finished, then a dated report is in
   `docs/technical/studies/` and follows that folder's rules.
-- [ ] The report covers the web, Android, iOS and the desktop target chosen for
-  MG-016.
+- [ ] The report covers the web, including its use in a desktop browser, Android and
+  iOS.
 - [ ] For the web, it compares at least GitHub Pages, Firebase Hosting, Cloudflare
   Pages and Netlify.
 - [ ] For each option, it gives the one-off and recurring costs, the limits of the
