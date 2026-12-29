@@ -14,6 +14,9 @@ so that the game feels livelier.
 The game is silent, and its audio is turned off. The sound settings (MG-008) need
 sounds to control.
 
+Source: [Decisions of 2026-12-29](../../../decisions/2026-12-29-level-3-and-sounds.md),
+question 2
+
 ## Acceptance criteria
 
 - [ ] Given a level is being played, when an arrow is loaded, the bow is drawn or an
@@ -32,9 +35,11 @@ sounds to control.
 - Every action must stay understandable without sound.
 - Players must be able to mute the game, so deliver MG-008 before or with this
   story.
-- Use only sounds whose license allows commercial use, since advertising is planned
-  (MG-012), and record their source for the credits (MG-011).
-- Keep the sound files small, and load them with the game, not with the collection.
+- Generate the sounds for this project. Do not use recordings or sounds made by
+  others.
+- Keep whatever generates the sounds in the repository, so that they can be
+  changed later.
+- Keep any sound files small, and load them with the game, not with the collection.
 
 ## Out of scope
 
@@ -43,5 +48,4 @@ sounds to control.
 
 ## Open questions
 
-- Where do the sounds come from? Asked in the
-  [decisions](../../../decisions/2026-12-29-level-3-and-sounds.md), question 2.
+- None

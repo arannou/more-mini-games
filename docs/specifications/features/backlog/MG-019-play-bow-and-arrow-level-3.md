@@ -14,14 +14,18 @@ so that I discover a new challenge after the two practice levels.
 Level 3, "Bouncing Bubbles", is the first adventure level of the original game.
 Today the game ends after level 2.
 
-Source: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md)
+Sources: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md) and
+[decisions of 2026-12-29](../../../decisions/2026-12-29-level-3-and-sounds.md),
+question 1
 
 ## Acceptance criteria
 
 - [ ] Given the player wins level 2, when they press "Next level", then level 3
   starts with the score carried over and 15 arrows.
-- [ ] Given level 3 is being played, then butterfly bubbles move up and down, and
-  bounce off the top and bottom of the play area.
+- [ ] Given level 3 starts, then 15 butterfly bubbles appear, each at a random
+  height inside the play area.
+- [ ] Given level 3 is being played, then butterfly bubbles move up and down at
+  the same speed, and bounce off the top and bottom of the play area.
 - [ ] Given an arrow hits a bubble, then the bubble disappears, its butterfly flies
   away diagonally to the top right, and the score goes up by 30 points.
 - [ ] Given every bubble is popped, when the last butterfly has flown out of sight,
@@ -43,5 +47,4 @@ Source: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md)
 
 ## Open questions
 
-- How many bubbles are there, and do they all move at the same speed? Asked in the
-  [decisions](../../../decisions/2026-12-29-level-3-and-sounds.md), question 1.
+- None
