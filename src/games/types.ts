@@ -2,6 +2,12 @@
 export interface GameHandle {
   /** Stops the game and releases everything it created. Safe to call twice. */
   destroy(): void;
+  /**
+   * The player asked to leave from outside the game, such as with the browser's
+   * Back button. Asks them to confirm if a level is in progress; calls onConfirm
+   * if they agree, or at once if nothing would be lost.
+   */
+  requestQuit(onConfirm: () => void): void;
 }
 
 export interface GameLaunchOptions {

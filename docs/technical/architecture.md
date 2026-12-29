@@ -2,7 +2,8 @@
 
 ## Current repository state
 
-The web app is built with Vite and strict TypeScript, and tested with Vitest.
+The web app is built with Vite and strict TypeScript, tested with Vitest
+and checked with ESLint.
 There is no Capacitor project, saved data or sound yet, so the platform
 adapters below are still an intention.
 
@@ -16,8 +17,17 @@ adapters below are still an intention.
 - The registry holds descriptions only. A game's code and Phaser are fetched
   with a dynamic import when the player chooses Play.
 - `launch()` receives a container and an `onQuit` callback, and returns a
-  handle with `destroy()`. The game asks to quit; the shell destroys it and
-  shows the collection.
+  handle with `destroy()` and `requestQuit()`. The game asks to quit; the shell
+  destroys it and shows the collection.
+- Each shell screen has its own browser history entry, described by
+  `src/shell/route.ts`, and the URL never changes. When Back is used during a
+  game, the shell returns to the game's entry and calls `requestQuit()`; once
+  the player confirms, it shows the detail page. After a reload, a game's entry
+  leads to its detail page.
+- Two TypeScript versions are installed, because `typescript-eslint` does not
+  support version 7 yet. `tsc` is version 7 (`@typescript/native`); ESLint uses
+  version 6 through the `typescript` alias. Once `typescript-eslint` supports
+  version 7, go back to a single `typescript` package.
 - In Bow and arrow, `rules.ts` has no Phaser or browser dependency. The scene
   draws the level state. The status bar, menu and touch buttons are HTML, and
   `controls.ts` turns mouse and touch events into actions on the level.

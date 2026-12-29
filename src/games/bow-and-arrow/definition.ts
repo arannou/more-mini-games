@@ -6,8 +6,9 @@ export const bowAndArrow: GameDefinition = {
   id: 'bow-and-arrow',
   title: 'Bow and arrow',
   synopsis: [
-    'Fifteen red balloons drift up into the sky, and you have fifteen arrows to pop them all.',
+    'Red balloons drift up into the sky, and you have fifteen arrows to pop them all.',
     'An arrow flies straight through every balloon in its path, so wait for the right moment: each arrow you save earns a bonus.',
+    'In the second level, the balloons are scattered and some are yellow, marked with a cross. Avoid the yellow ones: popping one costs you points.',
   ],
   iconUrl,
   picture: {

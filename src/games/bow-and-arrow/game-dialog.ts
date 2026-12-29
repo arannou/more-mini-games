@@ -3,6 +3,8 @@ import type { LevelView } from './rules';
 
 export interface DialogActions {
   readonly onResume: () => void;
+  readonly onNextLevel: () => void;
+  /** Starts a new game at the first level. */
   readonly onRestart: () => void;
   readonly onQuit: () => void;
 }
@@ -42,30 +44,31 @@ export class GameDialog {
     const resume = (): void => this.close(this.actions.onResume);
     this.show('Menu', resume, [
       button('baa-button baa-button-main', 'Resume', resume),
-      button('baa-button', 'Quit', () => this.openQuitConfirmation()),
+      button('baa-button', 'Quit', () => this.openQuitConfirmation(this.actions.onQuit)),
     ]);
   }
 
   openResult(level: LevelView): void {
     const won = level.phase === 'won';
-    const popped = level.score - level.bonus;
-    const details = won
-      ? `${popped} points for balloons, and a bonus of ${level.bonus} for ${countArrows(level.arrowsLeft)} left.`
-      : 'You ran out of arrows before popping every balloon.';
-    this.show(won ? 'Level complete!' : 'Out of arrows', undefined, [
-      el('p', 'baa-final-score', `Score: ${level.score}`),
-      el('p', '', details),
-      button('baa-button baa-button-main', 'Play again', () => this.close(this.actions.onRestart)),
+    const canContinue = won && !level.isLast;
+    this.show(won ? `Level ${level.number} complete!` : 'Out of arrows', undefined, [
+      el('p', 'baa-final-score', `Total score: ${level.score}`),
+      ...(won ? [] : [el('p', '', 'You ran out of arrows before popping every red balloon.')]),
+      el('p', '', describePoints(level)),
+      canContinue
+        ? button('baa-button baa-button-main', 'Next level', () => this.close(this.actions.onNextLevel))
+        : button('baa-button baa-button-main', 'Play again', () => this.close(this.actions.onRestart)),
       button('baa-button', 'Quit', () => this.close(this.actions.onQuit)),
     ]);
   }
 
-  private openQuitConfirmation(): void {
+  /** Replaces whatever is showing, including an earlier confirmation. */
+  openQuitConfirmation(onConfirm: () => void): void {
     const keepPlaying = (): void => this.close(this.actions.onResume);
     this.show('Quit this game?', keepPlaying, [
       el('p', '', 'Your score will be lost.'),
       button('baa-button baa-button-main', 'Keep playing', keepPlaying),
-      button('baa-button', 'Quit game', () => this.close(this.actions.onQuit)),
+      button('baa-button', 'Quit game', () => this.close(onConfirm)),
     ]);
   }
 
@@ -85,6 +88,21 @@ export class GameDialog {
   }
 }
 
-function countArrows(count: number): string {
-  return count === 1 ? '1 arrow' : `${count} arrows`;
+/** What this level alone brought, whatever the score carried over. */
+function describePoints({ number, score, startScore, bonus, arrowsLeft, balloons, phase }: LevelView): string {
+  const yellowPopped = balloons.filter(
+    ({ color, status }) => color === 'yellow' && (status === 'falling' || status === 'gone'),
+  ).length;
+  const bonusText = phase === 'won' ? `, including a bonus of ${bonus} for ${count(arrowsLeft, 'arrow')} left` : '';
+  const yellowText = yellowPopped > 0 ? ` You popped ${count(yellowPopped, 'yellow balloon')}.` : '';
+  return `Level ${number}: ${formatPoints(score - startScore)}${bonusText}.${yellowText}`;
+}
+
+function formatPoints(points: number): string {
+  // A real minus sign, which screen readers do not skip as they may a hyphen.
+  return `${points < 0 ? '\u2212' : ''}${count(Math.abs(points), 'point')}`;
+}
+
+function count(amount: number, noun: string): string {
+  return `${amount} ${noun}${amount === 1 ? '' : 's'}`;
 }

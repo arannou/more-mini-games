@@ -122,10 +122,10 @@ export function attachTouchControls(
 }
 
 interface PointerCallbacks {
-  start(event: PointerEvent): void;
-  move?(event: PointerEvent): void;
-  end?(): void;
-  cancel?(): void;
+  readonly start: (event: PointerEvent) => void;
+  readonly move?: (event: PointerEvent) => void;
+  readonly end?: () => void;
+  readonly cancel?: () => void;
 }
 
 /** Tracks one finger from its press on an element to its release, wherever that happens. */

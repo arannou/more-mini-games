@@ -215,29 +215,21 @@
   }
 }
 
-@container baa (max-width: 62rem) {
+/* The number of arrows is enough where the marks do not fit beside the level's name. */
+@container baa (max-width: 44rem) {
+  .baa-arrow-marks {
+    display: none;
+  }
+}
+
+@container baa (max-width: 34rem) {
   .baa-level-name {
     display: none;
   }
 }
 
-@container baa (max-width: 30rem) {
-  .baa-level {
-    display: none;
-  }
-
-  .baa-arrow-marks {
-    gap: 2px;
-  }
-
-  .baa-arrow-marks i {
-    width: 3px;
-  }
-}
-
-/* The number of arrows is enough where the marks do not fit. */
 @container baa (max-width: 23rem) {
-  .baa-arrow-marks {
+  .baa-level {
     display: none;
   }
 }

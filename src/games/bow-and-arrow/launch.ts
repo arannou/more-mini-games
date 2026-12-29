@@ -32,6 +32,9 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
 
   const dialog = new GameDialog(view.root, {
     onResume: () => {},
+    onNextLevel: () => {
+      level = new Level(stageSize.worldHeight, level.number + 1, level.score);
+    },
     onRestart: () => {
       level = new Level(stageSize.worldHeight);
     },
@@ -96,6 +99,15 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
     { signal },
   );
 
+  const requestQuit = (onConfirm: () => void): void => {
+    if (destroyed || level.phase !== 'playing') {
+      onConfirm();
+      return;
+    }
+    controls.reset();
+    dialog.openQuitConfirmation(onConfirm);
+  };
+
   let game: Game | undefined;
   let resizeObserver: ResizeObserver | undefined;
   let destroyed = false;
@@ -138,7 +150,7 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
   }
 
   view.root.focus();
-  return { destroy };
+  return { destroy, requestQuit };
 }
 
 /**

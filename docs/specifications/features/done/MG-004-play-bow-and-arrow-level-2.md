@@ -1,6 +1,6 @@
 # MG-004 — Play Bow and Arrow level 2
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -18,13 +18,13 @@ Source: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md)
 
 ## Acceptance criteria
 
-- [ ] Given level 2 starts, then red and yellow balloons appear at different
+- [x] Given level 2 starts, then red and yellow balloons appear at different
   vertical positions.
-- [ ] Given the player shoots, then red balloons are the targets to pop and
+- [x] Given the player shoots, then red balloons are the targets to pop and
   yellow balloons are not targets.
-- [ ] Given the player completes the level objective, then the level ends as
+- [x] Given the player completes the level objective, then the level ends as
   complete.
-- [ ] The player can use the supported mouse and touch controls to aim and
+- [x] The player can use the supported mouse and touch controls to aim and
   shoot.
 
 ## Constraints
@@ -37,7 +37,7 @@ Source: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md)
 
 - Later adventure levels.
 
-## Open questions
+## Answered questions
 
 - How many red and yellow balloons appear, and what is the exact completion
   condition? there is only 3 yellow balloons. There are 10 red ones
