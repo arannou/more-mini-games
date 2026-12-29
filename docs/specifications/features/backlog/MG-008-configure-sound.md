@@ -27,7 +27,8 @@ Source: [Product overview](../../../functional/product.md)
 
 ## Out of scope
 
-- Adding new music or sound effects to a mini-game.
+- Adding new music or sound effects to a mini-game. The sounds of Bow and arrow are
+  in MG-020.
 
 ## Open questions
 
