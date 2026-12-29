@@ -21,6 +21,14 @@ export const BALLOON_RISE_SPEED = 45;
 export const BALLOON_FALL_SPEED = 190;
 export const BALLOON_HIDDEN_SECONDS = 2;
 const FIRST_BALLOON_X = 200;
+
+/** Radius of a bubble, and of the space its butterfly takes. */
+export const BUBBLE_RADIUS = 23;
+/** Speed of every bubble, up or down. */
+export const BUBBLE_SPEED = 80;
+/** Speed of a free butterfly, both upwards and to the right. */
+export const BUTTERFLY_SPEED = 170;
+
 /** Y of the highest balloons at the start of a level. */
 const FIRST_ROW_Y = 60;
 
@@ -34,6 +42,7 @@ export const ARCHER_MARGIN = 62;
 
 export const RED_BALLOON_POINTS = 5;
 export const YELLOW_BALLOON_POINTS = -30;
+export const BUBBLE_POINTS = 30;
 export const REMAINING_ARROW_POINTS = 10;
 
 /** A longer frame, such as after a stall, only advances the game by this much. */
@@ -51,10 +60,12 @@ interface BalloonStart {
 
 interface LevelDefinition {
   readonly name: string;
-  /** Distance between two columns. Wider than a balloon, so that none ever overlap. */
+  /** Distance between two columns. Wider than a balloon or bubble, so that none ever overlap. */
   readonly spacing: number;
   /** One balloon per column, from left to right. */
   readonly balloons: readonly BalloonStart[];
+  /** Bubbles with a butterfly inside, one per column, each starting at a random height. */
+  readonly bubbleCount?: number;
 }
 
 const red = (depth: number): BalloonStart => ({ color: 'red', depth, speed: BALLOON_RISE_SPEED });
@@ -85,6 +96,12 @@ const LEVELS: readonly LevelDefinition[] = [
       red(0.67),
     ],
   },
+  {
+    name: 'Bouncing bubbles',
+    spacing: 52,
+    balloons: [],
+    bubbleCount: 15,
+  },
 ];
 
 export type BalloonStatus =
@@ -105,6 +122,23 @@ export interface Balloon {
   y: number;
   status: BalloonStatus;
   hiddenSeconds: number;
+}
+
+export type BubbleStatus =
+  /** Intact, going up and down. */
+  | 'bouncing'
+  /** Popped, with its butterfly flying away. */
+  | 'freed'
+  /** Popped, with its butterfly out of sight. */
+  | 'gone';
+
+/** A bubble, then the butterfly that was inside it. */
+export interface Bubble {
+  x: number;
+  y: number;
+  /** 1 when going down, -1 when going up. */
+  direction: 1 | -1;
+  status: BubbleStatus;
 }
 
 export interface FlyingArrow {
@@ -134,6 +168,7 @@ export interface LevelView {
   readonly bow: BowState;
   readonly archerY: number;
   readonly balloons: readonly Readonly<Balloon>[];
+  readonly bubbles: readonly Readonly<Bubble>[];
   readonly flyingArrows: readonly Readonly<FlyingArrow>[];
 }
 
@@ -179,12 +214,15 @@ export class Level implements LevelView {
   bow: BowState = 'empty';
   archerY: number;
   readonly balloons: Balloon[];
+  readonly bubbles: Bubble[];
   flyingArrows: FlyingArrow[] = [];
 
+  /** @param random Gives numbers from 0 to 1, like Math.random. */
   constructor(
     height: number,
     readonly number = 1,
     readonly startScore = 0,
+    random: () => number = Math.random,
   ) {
     const definition = LEVELS[number - 1];
     if (!definition) throw new RangeError(`There is no level ${number}`);
@@ -201,6 +239,12 @@ export class Level implements LevelView {
       y: FIRST_ROW_Y + depth * (lowestY - FIRST_ROW_Y),
       status: 'rising',
       hiddenSeconds: 0,
+    }));
+    this.bubbles = Array.from({ length: definition.bubbleCount ?? 0 }, (_, index) => ({
+      x: FIRST_BALLOON_X + index * definition.spacing,
+      y: BUBBLE_RADIUS + random() * (this.height - 2 * BUBBLE_RADIUS),
+      direction: -1,
+      status: 'bouncing',
     }));
   }
 
@@ -244,10 +288,16 @@ export class Level implements LevelView {
   /** Adapts to a new play area height, for example after rotating a phone. */
   resize(height: number): void {
     if (!Number.isFinite(height)) return;
+    const oldHeight = this.height;
     this.height = clampWorldHeight(height);
     this.archerY = clamp(this.archerY, ARCHER_MARGIN, this.height - ARCHER_MARGIN);
     for (const balloon of this.balloons) {
       balloon.y = Math.min(balloon.y, this.entryY());
+    }
+    // Bubbles keep their place relative to both edges, so that they stay spread out.
+    const scale = (this.height - 2 * BUBBLE_RADIUS) / (oldHeight - 2 * BUBBLE_RADIUS);
+    for (const bubble of this.bubbles) {
+      bubble.y = BUBBLE_RADIUS + (bubble.y - BUBBLE_RADIUS) * scale;
     }
   }
 
@@ -255,8 +305,10 @@ export class Level implements LevelView {
     if (this.phase !== 'playing' || !(elapsedSeconds > 0)) return;
     const seconds = Math.min(elapsedSeconds, MAX_STEP_SECONDS);
     this.popBalloonsInPath(seconds);
+    this.popBubblesInPath(seconds);
     this.moveArrows(seconds);
     for (const balloon of this.balloons) this.moveBalloon(balloon, seconds);
+    for (const bubble of this.bubbles) this.moveBubble(bubble, seconds);
     this.checkEnd();
   }
 
@@ -265,8 +317,9 @@ export class Level implements LevelView {
   }
 
   private hasIntactTarget(): boolean {
-    return this.balloons.some(
-      ({ color, status }) => color === 'red' && (status === 'rising' || status === 'hidden'),
+    return (
+      this.balloons.some(({ color, status }) => color === 'red' && (status === 'rising' || status === 'hidden')) ||
+      this.bubbles.some(({ status }) => status === 'bouncing')
     );
   }
 
@@ -291,6 +344,26 @@ export class Level implements LevelView {
         if (!hit) continue;
         balloon.status = 'falling';
         this.score = addPoints(this.score, balloon.color === 'red' ? RED_BALLOON_POINTS : YELLOW_BALLOON_POINTS);
+      }
+    }
+  }
+
+  private popBubblesInPath(seconds: number): void {
+    for (const arrow of this.flyingArrows) {
+      for (const bubble of this.bubbles) {
+        if (bubble.status !== 'bouncing') continue;
+        // Ignoring a bounce during the step is safe: the archer cannot aim that close to an edge.
+        const hit = pathHitsEllipse(
+          arrow.x - bubble.x,
+          arrow.y - bubble.y,
+          ARROW_SPEED * seconds,
+          -bubble.direction * BUBBLE_SPEED * seconds,
+          BUBBLE_RADIUS,
+          BUBBLE_RADIUS,
+        );
+        if (!hit) continue;
+        bubble.status = 'freed';
+        this.score = addPoints(this.score, BUBBLE_POINTS);
       }
     }
   }
@@ -325,10 +398,32 @@ export class Level implements LevelView {
     }
   }
 
+  private moveBubble(bubble: Bubble, seconds: number): void {
+    if (bubble.status === 'bouncing') {
+      const lowestY = this.height - BUBBLE_RADIUS;
+      bubble.y += bubble.direction * BUBBLE_SPEED * seconds;
+      // What is left of the step after touching an edge is travelled the other way.
+      if (bubble.y < BUBBLE_RADIUS) {
+        bubble.y = 2 * BUBBLE_RADIUS - bubble.y;
+        bubble.direction = 1;
+      } else if (bubble.y > lowestY) {
+        bubble.y = 2 * lowestY - bubble.y;
+        bubble.direction = -1;
+      }
+    } else if (bubble.status === 'freed') {
+      bubble.x += BUTTERFLY_SPEED * seconds;
+      bubble.y -= BUTTERFLY_SPEED * seconds;
+      if (bubble.x - BUBBLE_RADIUS >= WORLD_WIDTH || bubble.y + BUBBLE_RADIUS <= 0) bubble.status = 'gone';
+    }
+  }
+
   private checkEnd(): void {
     if (this.hasIntactTarget()) {
       if (this.arrowsLeft === 0 && this.flyingArrows.length === 0) this.phase = 'lost';
-    } else if (!this.balloons.some(({ status }) => status === 'falling')) {
+    } else if (
+      !this.balloons.some(({ status }) => status === 'falling') &&
+      !this.bubbles.some(({ status }) => status === 'freed')
+    ) {
       this.phase = 'won';
       this.bonus = this.arrowsLeft * REMAINING_ARROW_POINTS;
       this.score = addPoints(this.score, this.bonus);

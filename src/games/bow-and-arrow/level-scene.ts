@@ -5,9 +5,11 @@ import {
   BALLOON_RADIUS_X,
   BALLOON_RADIUS_Y,
   BALLOON_TAIL,
+  BUBBLE_RADIUS,
   WORLD_WIDTH,
   type Balloon,
   type BalloonColor,
+  type Bubble,
   type LevelView,
 } from './rules';
 
@@ -19,6 +21,16 @@ const BALLOON_COLORS: Record<BalloonColor, { readonly skin: number; readonly sha
 };
 /** The cross on balloons to avoid, so that they do not differ by colour alone. */
 const CROSS = 0x33260a;
+/** Butterflies take these colours in turn. None is close to the sky or the hills. */
+const WING_COLORS = [
+  { wing: 0xff8a1f, spot: 0xffe08a },
+  { wing: 0xe83e9c, spot: 0xffc2e4 },
+  { wing: 0x8b45d6, spot: 0xe0c4ff },
+] as const;
+const BUTTERFLY_DARK = 0x33203f;
+const BUBBLE_EDGE = 0x3f86ad;
+/** Distance in world units a butterfly travels up or down for each beat of its wings. */
+const FLAP_DISTANCE = 32;
 const WOOD = 0x8a5a2b;
 const DARK_WOOD = 0x5d3a1a;
 const SKIN = 0xf0c39a;
@@ -70,6 +82,7 @@ export class LevelScene extends Scene {
 
     this.actors.clear();
     for (const balloon of level.balloons) this.drawBalloon(balloon);
+    level.bubbles.forEach((bubble, index) => this.drawBubble(bubble, index));
     this.drawArcher(level);
     for (const arrow of level.flyingArrows) this.drawArrow(arrow.x, arrow.y);
   }
@@ -130,6 +143,36 @@ export class LevelScene extends Scene {
       g.fillStyle(shade).fillTriangle(x + 9, y, x + 17, y - 5, x + 16, y + 3);
       if (color === 'yellow') this.drawCross(x - 3, y + 1, 8, 4, 2.5);
     }
+  }
+
+  private drawBubble({ x, y, status }: Readonly<Bubble>, index: number): void {
+    if (status === 'gone') return;
+    const g = this.actors;
+    if (status === 'bouncing') g.fillStyle(WHITE, 0.35).fillCircle(x, y, BUBBLE_RADIUS);
+    this.drawButterfly(x, y, index);
+    if (status !== 'bouncing') return;
+    g.lineStyle(1.5, BUBBLE_EDGE, 0.9).strokeCircle(x, y, BUBBLE_RADIUS - 0.75);
+    g.lineStyle(1.5, WHITE, 0.8).strokeCircle(x, y, BUBBLE_RADIUS - 2.25);
+    g.fillStyle(WHITE, 0.85).fillEllipse(x - 11, y - 13, 9, 6);
+    g.fillStyle(WHITE, 0.6).fillCircle(x + 13, y + 12, 2);
+  }
+
+  private drawButterfly(x: number, y: number, index: number): void {
+    const g = this.actors;
+    const { wing, spot } = WING_COLORS[index % WING_COLORS.length]!;
+    // The wings follow the height rather than a clock, so they stop whenever the game does.
+    const open = 0.7 + 0.3 * Math.sin((y / FLAP_DISTANCE) * 2 * Math.PI);
+    for (const side of [-1, 1]) {
+      const upperX = x + side * 9 * open;
+      const lowerX = x + side * 7 * open;
+      g.fillStyle(BUTTERFLY_DARK);
+      g.fillEllipse(upperX, y - 5, 18 * open, 18).fillEllipse(lowerX, y + 8, 14 * open, 14);
+      g.fillStyle(wing);
+      g.fillEllipse(upperX, y - 5, 18 * open - 3, 15).fillEllipse(lowerX, y + 8, 14 * open - 3, 11);
+      g.fillStyle(spot).fillEllipse(upperX + side * 2 * open, y - 6, 6 * open, 6);
+      g.lineStyle(1.5, BUTTERFLY_DARK).lineBetween(x, y - 9, x + side * 5, y - 17);
+    }
+    g.fillStyle(BUTTERFLY_DARK).fillEllipse(x, y + 1, 5, 22);
   }
 
   private drawCross(x: number, y: number, halfWidth: number, halfHeight: number, thickness: number): void {
