@@ -44,6 +44,9 @@ npm run dev
 | `npm run lint`      | Runs ESLint                                     |
 | `npm run build`     | Checks the types, then builds the app in `dist` |
 
+GitHub runs the lint, type check and unit tests on every pull request and every
+push to `main` ([workflow](./.github/workflows/checks.yml)).
+
 To add a game, describe it with a `GameDefinition` and list it in
 `src/games/registry.ts`. See the
 [architecture notes](./docs/technical/architecture.md).
