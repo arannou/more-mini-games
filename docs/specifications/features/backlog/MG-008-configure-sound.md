@@ -32,5 +32,5 @@ Source: [Product overview](../../../functional/product.md)
 ## Open questions
 
 - Which controls are required (for example, mute, master volume, music, or
-  effects)?
-- Should sound preferences persist between app launches?
+  effects)? mute and one volume slider
+- Should sound preferences persist between app launches? yes, on the device

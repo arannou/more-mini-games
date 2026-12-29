@@ -2,9 +2,31 @@
 
 ## Current repository state
 
-The repository does not yet contain application code or a Capacitor project.
-This document records intended boundaries, not a claim about implemented
-modules. Follow actual code and configuration once the app is scaffolded.
+The web app is built with Vite and strict TypeScript, and tested with Vitest.
+There is no Capacitor project, saved data or sound yet, so the platform
+adapters below are still an intention.
+
+| Path                       | Responsibility                                            |
+| -------------------------- | --------------------------------------------------------- |
+| `src/shell/`               | Collection, detail and loading screens, in plain HTML     |
+| `src/games/types.ts`       | Contract between the shell and a game                     |
+| `src/games/registry.ts`    | Games listed in the collection                            |
+| `src/games/bow-and-arrow/` | One game: definition, rules, Phaser scene, HTML interface |
+
+- The registry holds descriptions only. A game's code and Phaser are fetched
+  with a dynamic import when the player chooses Play.
+- `launch()` receives a container and an `onQuit` callback, and returns a
+  handle with `destroy()`. The game asks to quit; the shell destroys it and
+  shows the collection.
+- In Bow and arrow, `rules.ts` has no Phaser or browser dependency. The scene
+  draws the level state. The status bar, menu and touch buttons are HTML, and
+  `controls.ts` turns mouse and touch events into actions on the level.
+- The play area is always 960 units wide. Its height follows the shape of the
+  screen, between 340 and 1200 units.
+- On touch devices the game is always shown sideways. When the screen is
+  upright, CSS turns the game and its dialogs a quarter turn, because browsers
+  such as Safari on iPhone cannot lock the orientation. `launch.ts` measures
+  finger movement along the turned axis.
 
 ## Runtime layers
 

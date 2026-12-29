@@ -37,6 +37,7 @@ Source: [Product overview](../../../functional/product.md)
 
 ## Open questions
 
-- Which authentication providers are supported? google play
+- Which authentication providers are supported? Google only for now, with Firebase. Apple
+  users will come later
 - Can players use the collection without signing in? yes
 - Which data or features are tied to the account? high scores, settings

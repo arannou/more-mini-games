@@ -1,6 +1,6 @@
 # MG-001 — Browse the game collection
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -18,11 +18,11 @@ Source: [Product overview](../../../functional/product.md)
 
 ## Acceptance criteria
 
-- [ ] Given the game collection is open, when it is displayed, then each
+- [x] Given the game collection is open, when it is displayed, then each
   available mini-game has a selectable icon.
-- [ ] Given a game icon is selected, when its detail page opens, then the page
+- [x] Given a game icon is selected, when its detail page opens, then the page
   shows the game's title, an in-game picture, and a textual synopsis.
-- [ ] Given the game detail page is open, when the player reviews it, then the
+- [x] Given the game detail page is open, when the player reviews it, then the
   controls are explained and a Play action is available.
 
 ## Constraints
