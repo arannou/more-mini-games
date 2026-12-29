@@ -5,8 +5,8 @@ packaged for iOS and Android with Capacitor.
 
 ## Current state
 
-The web app runs in the browser, with one playable game: level 1 of Bow and
-arrow, played with a mouse or on a touch screen. Scores are not saved. No
+The web app runs in the browser, with one playable game: levels 1 and 2 of
+Bow and arrow, played with a mouse or on a touch screen. Scores are not saved. No
 Capacitor platform is configured yet, so there is no iOS or Android build.
 
 ## Project guidance
@@ -29,7 +29,7 @@ Capacitor platform is configured yet, so there is no iOS or Android build.
 ## Getting started
 
 You need npm and a Node.js version accepted by `engines` in `package.json`
-(22.12 or later in the 22 line, 24, or 26 and later).
+(22.13 or later in the 22 line, 24, or 26 and later).
 
 ```sh
 npm ci
@@ -41,6 +41,7 @@ npm run dev
 | `npm run dev`       | Starts the development server                   |
 | `npm test`          | Runs the unit tests once                        |
 | `npm run typecheck` | Checks the types                                |
+| `npm run lint`      | Runs ESLint                                     |
 | `npm run build`     | Checks the types, then builds the app in `dist` |
 
 To add a game, describe it with a `GameDefinition` and list it in

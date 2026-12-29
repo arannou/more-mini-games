@@ -18,6 +18,8 @@ import {
   WORLD_WIDTH,
   addPoints,
   pathHitsEllipse,
+  type Balloon,
+  type BalloonColor,
 } from './rules';
 
 const HEIGHT = 540;
@@ -286,6 +288,126 @@ describe('end of the level', () => {
     run(level, 1);
     expect(level.load()).toBe(false);
     expect(level.archerY).toBe(archerY);
+  });
+});
+
+describe('level 2', () => {
+  const byColor = (level: Level, color: BalloonColor): Balloon[] =>
+    level.balloons.filter((balloon) => balloon.color === color);
+
+  /** Leaves only the given balloons in play. */
+  function keepOnly(level: Level, ...kept: Balloon[]): void {
+    for (const balloon of level.balloons) if (!kept.includes(balloon)) balloon.status = 'gone';
+  }
+
+  it('has 10 red and 3 yellow balloons, with yellow ones between red ones', () => {
+    const level = new Level(HEIGHT, 2);
+    expect(level).toMatchObject({ number: 2, name: 'More target practice', isLast: true, arrowsLeft: 15 });
+    expect(byColor(level, 'red')).toHaveLength(10);
+    expect(byColor(level, 'yellow')).toHaveLength(3);
+    level.balloons.forEach((balloon, index) => {
+      if (balloon.color === 'red') return;
+      expect(level.balloons[index - 1]?.color).toBe('red');
+      expect(level.balloons[index + 1]?.color).toBe('red');
+    });
+  });
+
+  it.each([MIN_WORLD_HEIGHT, HEIGHT, MAX_WORLD_HEIGHT])(
+    'starts with every balloon on screen, scattered in columns that never overlap, at height %d',
+    (height) => {
+      const { balloons } = new Level(height, 2);
+      for (const { x, y } of balloons) {
+        expect(x - BALLOON_RADIUS_X).toBeGreaterThan(ARROW_START_X);
+        expect(x + BALLOON_RADIUS_X).toBeLessThan(WORLD_WIDTH);
+        expect(y - BALLOON_RADIUS_Y).toBeGreaterThan(0);
+        expect(y + BALLOON_RADIUS_Y + BALLOON_TAIL).toBeLessThanOrEqual(height);
+      }
+      for (let i = 1; i < balloons.length; i += 1) {
+        expect(balloons[i]!.x - balloons[i - 1]!.x).toBeGreaterThan(2 * BALLOON_RADIUS_X);
+        expect(Math.abs(balloons[i]!.y - balloons[i - 1]!.y)).toBeGreaterThan(BALLOON_RADIUS_Y);
+      }
+      expect(new Set(balloons.map(({ y }) => Math.round(y))).size).toBe(balloons.length);
+    },
+  );
+
+  it('moves red balloons at the usual speed and each yellow one at its own', () => {
+    const level = new Level(HEIGHT, 2);
+    const before = level.balloons.map(({ y }) => y);
+    level.update(MAX_STEP_SECONDS);
+    const speeds = level.balloons.map(({ y }, index) => (before[index]! - y) / MAX_STEP_SECONDS);
+    const yellowSpeeds = speeds.filter((_, index) => level.balloons[index]!.color === 'yellow');
+    speeds.forEach((speed, index) => {
+      if (level.balloons[index]!.color === 'red') expect(speed).toBeCloseTo(BALLOON_RISE_SPEED);
+    });
+    expect(new Set([BALLOON_RISE_SPEED, ...yellowSpeeds.map(Math.round)]).size).toBe(4);
+  });
+
+  it('hides a yellow balloon for 2 seconds, then brings it back on the same X', () => {
+    const level = new Level(HEIGHT, 2);
+    const balloon = byColor(level, 'yellow')[0]!;
+    const { x } = balloon;
+    runUntil(level, () => balloon.status === 'hidden');
+    run(level, BALLOON_HIDDEN_SECONDS - 0.1);
+    expect(balloon.status).toBe('hidden');
+    run(level, 0.2);
+    expect(balloon).toMatchObject({ x, status: 'rising' });
+    expect(balloon.y).toBeGreaterThan(HEIGHT);
+  });
+
+  it.each([
+    [100, 75],
+    [10, 5],
+  ])('takes 30 points for a yellow balloon, never going below zero (from %d)', (startScore, expected) => {
+    const level = new Level(HEIGHT, 2, startScore);
+    const [target, spare] = byColor(level, 'red').slice(-2);
+    const avoid = byColor(level, 'yellow')[0]!;
+    keepOnly(level, target!, spare!, avoid);
+    spare!.y = level.height;
+    avoid.y = level.archerY + 10;
+    target!.y = level.archerY + BALLOON_RADIUS_Y;
+    fire(level);
+    runUntil(level, () => level.flyingArrows.length === 0);
+    expect(avoid.status).toBe('falling');
+    // The yellow balloon comes first, and the red one then adds its 5 points.
+    expect(level).toMatchObject({ phase: 'playing', score: expected });
+  });
+
+  it('is won with yellow balloons intact, and adds the bonus to the score carried over', () => {
+    const level = new Level(HEIGHT, 2, 195);
+    level.arrowsLeft = 4;
+    for (const balloon of byColor(level, 'red')) balloon.status = 'falling';
+    expect(level.load()).toBe(false);
+    level.update(FRAME);
+    expect(level.phase).toBe('playing');
+    runUntil(level, () => level.phase !== 'playing');
+    expect(level).toMatchObject({ phase: 'won', startScore: 195, bonus: 40, score: 235 });
+    expect(byColor(level, 'yellow').every(({ status }) => status === 'rising')).toBe(true);
+  });
+
+  it('waits for a popped yellow balloon to finish falling before it is won', () => {
+    const level = new Level(HEIGHT, 2);
+    const avoid = byColor(level, 'yellow')[0]!;
+    keepOnly(level, avoid);
+    avoid.status = 'falling';
+    avoid.y = 0;
+    run(level, 1);
+    expect(level.phase).toBe('playing');
+    runUntil(level, () => level.phase !== 'playing');
+    expect(level.phase).toBe('won');
+    expect(avoid.status).toBe('gone');
+  });
+
+  it('is lost without arrows while a red balloon is intact, keeping the score', () => {
+    const level = new Level(HEIGHT, 2, 80);
+    keepOnly(level, byColor(level, 'red')[0]!);
+    level.arrowsLeft = 1;
+    waste(level);
+    expect(level).toMatchObject({ phase: 'lost', bonus: 0, score: 80 });
+  });
+
+  it('follows level 1 and is the last one', () => {
+    expect(new Level(HEIGHT)).toMatchObject({ number: 1, isLast: false, startScore: 0 });
+    expect(() => new Level(HEIGHT, 3)).toThrow(RangeError);
   });
 });
 

@@ -7,11 +7,18 @@ import {
   BALLOON_TAIL,
   WORLD_WIDTH,
   type Balloon,
+  type BalloonColor,
   type LevelView,
 } from './rules';
 
 const RED = 0xe0313d;
 const DARK_RED = 0xa81c28;
+const BALLOON_COLORS: Record<BalloonColor, { readonly skin: number; readonly shade: number }> = {
+  red: { skin: RED, shade: DARK_RED },
+  yellow: { skin: 0xf9cf2f, shade: 0xa87400 },
+};
+/** The cross on balloons to avoid, so that they do not differ by colour alone. */
+const CROSS = 0x33260a;
 const WOOD = 0x8a5a2b;
 const DARK_WOOD = 0x5d3a1a;
 const SKIN = 0xf0c39a;
@@ -37,7 +44,7 @@ export class LevelScene extends Scene {
 
   /**
    * @param advance Moves the game forward by some seconds, unless it is frozen.
-   * @param getLevel Gives the level being played, which changes on "Play again".
+   * @param getLevel Gives the level being played, which changes when another level starts.
    */
   constructor(
     private readonly advance: (seconds: number) => void,
@@ -100,26 +107,36 @@ export class LevelScene extends Scene {
     g.fillStyle(WOOD).fillRect(ARCHER_X - 6, 0, 8, height + 1);
   }
 
-  private drawBalloon({ x, y, status }: Readonly<Balloon>): void {
+  private drawBalloon({ x, y, status, color }: Readonly<Balloon>): void {
     const g = this.actors;
+    const { skin, shade } = BALLOON_COLORS[color];
     if (status === 'rising') {
       const bottom = y + BALLOON_RADIUS_Y;
       g.lineStyle(1.5, STEEL, 0.8);
       g.lineBetween(x, bottom + 4, x + 3, bottom + BALLOON_TAIL / 2);
       g.lineBetween(x + 3, bottom + BALLOON_TAIL / 2, x, bottom + BALLOON_TAIL);
-      g.fillStyle(DARK_RED).fillTriangle(x, bottom - 2, x - 6, bottom + 6, x + 6, bottom + 6);
-      g.fillStyle(DARK_RED).fillEllipse(x, y, BALLOON_RADIUS_X * 2, BALLOON_RADIUS_Y * 2);
-      g.fillStyle(RED).fillEllipse(x - 1.5, y - 1.5, BALLOON_RADIUS_X * 2 - 5, BALLOON_RADIUS_Y * 2 - 5);
+      g.fillStyle(shade).fillTriangle(x, bottom - 2, x - 6, bottom + 6, x + 6, bottom + 6);
+      g.fillStyle(shade).fillEllipse(x, y, BALLOON_RADIUS_X * 2, BALLOON_RADIUS_Y * 2);
+      g.fillStyle(skin).fillEllipse(x - 1.5, y - 1.5, BALLOON_RADIUS_X * 2 - 5, BALLOON_RADIUS_Y * 2 - 5);
       g.fillStyle(WHITE, 0.55).fillEllipse(x - 8, y - 10, 8, 14);
+      if (color === 'yellow') this.drawCross(x, y, 9, 11, 5);
     } else if (status === 'falling') {
       // A flat, crumpled skin trailing its string.
       g.lineStyle(1.5, STEEL, 0.8);
       g.lineBetween(x + 12, y - 2, x + 7, y - 14);
       g.lineBetween(x + 7, y - 14, x + 12, y - 25);
-      g.fillStyle(DARK_RED).fillEllipse(x, y + 2, 34, 9);
-      g.fillStyle(RED).fillEllipse(x - 7, y, 19, 8).fillEllipse(x + 8, y + 1, 14, 6);
-      g.fillStyle(DARK_RED).fillTriangle(x + 9, y, x + 17, y - 5, x + 16, y + 3);
+      g.fillStyle(shade).fillEllipse(x, y + 2, 34, 9);
+      g.fillStyle(skin).fillEllipse(x - 7, y, 19, 8).fillEllipse(x + 8, y + 1, 14, 6);
+      g.fillStyle(shade).fillTriangle(x + 9, y, x + 17, y - 5, x + 16, y + 3);
+      if (color === 'yellow') this.drawCross(x - 3, y + 1, 8, 4, 2.5);
     }
+  }
+
+  private drawCross(x: number, y: number, halfWidth: number, halfHeight: number, thickness: number): void {
+    this.actors
+      .lineStyle(thickness, CROSS)
+      .lineBetween(x - halfWidth, y - halfHeight, x + halfWidth, y + halfHeight)
+      .lineBetween(x - halfWidth, y + halfHeight, x + halfWidth, y - halfHeight);
   }
 
   private drawArcher({ archerY: y, bow }: LevelView): void {
