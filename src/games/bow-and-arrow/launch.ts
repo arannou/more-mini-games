@@ -20,6 +20,8 @@ interface StageSize {
 
 export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
   const useTouch = window.matchMedia('(pointer: coarse)').matches;
+  // On an upright phone, the style sheet turns the game a quarter turn clockwise.
+  const upright = window.matchMedia('(orientation: portrait)');
   const listeners = new AbortController();
   const { signal } = listeners;
 
@@ -49,7 +51,7 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
     },
   };
   const controls = view.touch
-    ? attachTouchControls(view.touch, actions, signal)
+    ? attachTouchControls(view.touch, actions, (event) => (upright.matches ? -event.clientX : event.clientY), signal)
     : attachMouseControls(view.field, actions, signal);
 
   const openMenu = (): void => {
@@ -84,6 +86,8 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
     { signal },
   );
   window.addEventListener('blur', () => controls.reset(), { signal });
+  // Turning the phone changes the direction fingers are measured in.
+  upright.addEventListener('change', () => controls.reset(), { signal });
   document.addEventListener(
     'visibilitychange',
     () => {

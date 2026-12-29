@@ -83,6 +83,8 @@ export interface TouchElements {
 export function attachTouchControls(
   { moveArea, loadButton, shootButton }: TouchElements,
   actions: ControlActions,
+  /** Position of a finger along the game's vertical axis, in CSS pixels, positive downwards. */
+  gameY: (event: PointerEvent) => number,
   signal: AbortSignal,
 ): Controls {
   let lastY = 0;
@@ -97,11 +99,11 @@ export function attachTouchControls(
 
   const moving = followPointer(moveArea, signal, {
     start: (event) => {
-      lastY = event.clientY;
+      lastY = gameY(event);
     },
     move: (event) => {
-      actions.move(event.clientY - lastY);
-      lastY = event.clientY;
+      actions.move(gameY(event) - lastY);
+      lastY = gameY(event);
     },
   });
   const shooting = followPointer(shootButton, signal, {

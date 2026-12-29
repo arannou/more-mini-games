@@ -133,6 +133,7 @@ In summary: Bow and Arrow is more than a simple balloon-popping game. Its two in
 For our remake, we will get rid of the classic windows style and get more modern.
 We could also add levels.
 The controls must be compatible with smartphone controls (eventually 2 buttons to press with 1 or 2 thumbs)
+On smartphones the game is played in landscape, and turns by itself when the phone is held upright. The thumb buttons lie over the playing area, slightly transparent, with no border at the bottom.
 
 ## Points
 Each red balloon poped gives +5 points.

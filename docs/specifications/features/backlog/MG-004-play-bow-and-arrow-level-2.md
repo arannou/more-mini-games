@@ -41,3 +41,6 @@ Source: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md)
 
 - How many red and yellow balloons appear, and what is the exact completion
   condition? there is only 3 yellow balloons. There are 10 red ones
+- How does level 2 start after level 1? : with a "Next level" button
+- How many arrows does the player get? : the bag is refilled to 15 before each
+  level

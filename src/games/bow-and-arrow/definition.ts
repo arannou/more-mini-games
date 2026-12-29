@@ -30,6 +30,7 @@ export const bowAndArrow: GameDefinition = {
     {
       title: 'On a touch screen',
       steps: [
+        'Hold your phone sideways.',
         'Slide your left thumb up or down to move the archer.',
         'Tap the small Load button to load an arrow.',
         'Press and hold the big Shoot button to draw the bow.',

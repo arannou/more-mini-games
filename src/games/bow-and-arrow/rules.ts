@@ -6,7 +6,7 @@
  */
 
 export const WORLD_WIDTH = 960;
-export const MIN_WORLD_HEIGHT = 440;
+export const MIN_WORLD_HEIGHT = 340;
 export const MAX_WORLD_HEIGHT = 1200;
 
 export const BALLOON_COUNT = 15;

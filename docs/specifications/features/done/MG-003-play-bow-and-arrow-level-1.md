@@ -34,6 +34,10 @@ Source: [Bow and Arrow design](../../../functional/mini-games/bow-and-arrow.md)
   the level ends.
 - [x] On a smartphone, the player can load, draw, adjust aim, and fire using
   touch input without a physical mouse.
+- [x] On a smartphone, the game is shown in landscape, turning by itself when
+  the phone is held upright.
+- [x] On a smartphone, the thumb controls lie over the play area and are
+  slightly transparent, with no border below the play area.
 
 ## Constraints
 

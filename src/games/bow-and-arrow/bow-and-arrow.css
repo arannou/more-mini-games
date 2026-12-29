@@ -1,5 +1,6 @@
 .baa {
   --baa-ink: #17303f;
+  container: baa / inline-size;
   display: grid;
   grid-template: 'bar' auto 'field' minmax(0, 1fr) / minmax(0, 1fr);
   height: 100%;
@@ -99,23 +100,26 @@
   height: 100% !important;
 }
 
-/* Touch, upright: controls below the play area. */
+/* Touch: always sideways, with see-through controls lying over the play area. */
 
 .baa-touch {
-  grid-template:
-    'bar bar' auto
-    'field field' minmax(0, 125vw)
-    'move actions' minmax(12rem, 1fr)
-    / minmax(0, 1fr) auto;
+  /* The play area runs to the bottom edge; only the controls avoid the inset. */
+  --baa-inset-bottom: env(safe-area-inset-bottom);
+  padding-bottom: 0;
+}
+
+/* Screens too wide for the play area show more sky and grass at the sides. */
+.baa-touch .baa-field {
+  background: linear-gradient(#8ccbe8, #e3f4fa 70%, #66ab5e 90%);
 }
 
 .baa-move {
-  grid-area: move;
+  grid-area: field;
+  z-index: 1;
   display: grid;
-  place-items: center;
-  margin: 0.75rem;
-  border: 2px dashed #7f9aaa;
-  border-radius: 1rem;
+  place-items: end start;
+  width: 45%;
+  padding: 0.5rem 0.5rem calc(0.5rem + var(--baa-inset-bottom));
   touch-action: none;
 }
 
@@ -123,6 +127,10 @@
   display: grid;
   justify-items: center;
   gap: 0.6rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.75rem;
+  background: rgb(23 48 63 / 60%);
+  font-size: 0.875rem;
   font-weight: 600;
   pointer-events: none;
 }
@@ -141,93 +149,79 @@
   transform: rotate(225deg);
 }
 
+/* The hint could cover the archer, so it goes away once it has been useful. */
+.baa-move.was-used .baa-move-hint {
+  visibility: hidden;
+}
+
 .baa-actions {
-  grid-area: actions;
+  grid-area: field;
+  z-index: 1;
+  place-self: end;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.75rem 0.75rem 0.75rem 0;
+  padding: 0.5rem 0.75rem calc(0.5rem + var(--baa-inset-bottom));
+  pointer-events: none;
 }
 
 .baa-load,
 .baa-shoot {
   flex: none;
-  border: 3px solid #ffffff;
+  border: 3px solid rgb(255 255 255 / 85%);
   border-radius: 50%;
   font-weight: 700;
+  text-shadow: 0 0 4px #17303f, 0 0 2px #17303f;
   touch-action: none;
+  pointer-events: auto;
 }
 
 .baa-load {
   width: 4rem;
   height: 4rem;
-  background: #1f6f9f;
+  background: rgb(31 111 159 / 55%);
 }
 
 .baa-shoot {
   width: 7rem;
   height: 7rem;
-  background: #b3261e;
+  background: rgb(179 38 30 / 55%);
   font-size: 1.25rem;
 }
 
 .baa-load[aria-disabled='true'],
 .baa-shoot[aria-disabled='true'] {
-  border-color: #7f9aaa;
-  background: #28485b;
-  color: #d5e0e7;
+  border-color: rgb(255 255 255 / 45%);
+  background: rgb(40 72 91 / 40%);
 }
 
 .baa-shoot.is-held {
   transform: scale(0.94);
 }
 
-/* Touch, sideways: thumbs on both sides of the play area. */
-
-@media (orientation: landscape) {
+/* Phone held upright: turn the whole game a quarter turn clockwise. */
+@media (orientation: portrait) {
   .baa-touch {
-    grid-template:
-      'bar bar' auto
-      'field actions' minmax(0, 1fr)
-      / minmax(0, 1fr) auto;
-  }
-
-  .baa-move {
-    grid-area: field;
-    z-index: 1;
-    place-items: end start;
-    width: 45%;
-    margin: 0;
-    padding: 0.5rem;
-    border: 0;
-  }
-
-  .baa-move-hint {
-    padding: 0.4rem 0.5rem;
-    border-radius: 0.75rem;
-    background: rgb(23 48 63 / 60%);
-    font-size: 0.875rem;
-  }
-
-  /* Here the hint lies over the play area, where it could cover the archer. */
-  .baa-move.was-used .baa-move-hint {
-    visibility: hidden;
-  }
-
-  .baa-actions {
-    flex-direction: column;
-    justify-content: center;
-    padding: 0.5rem;
+    --baa-inset-bottom: env(safe-area-inset-left);
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100dvh;
+    height: 100dvw;
+    padding: env(safe-area-inset-right) env(safe-area-inset-bottom) 0 env(safe-area-inset-top);
+    transform: rotate(90deg);
+    transform-origin: top left;
   }
 }
 
-@media (max-width: 62rem) {
+@container baa (max-width: 62rem) {
   .baa-level-name {
     display: none;
   }
 }
 
-@media (max-width: 30rem) {
+@container baa (max-width: 30rem) {
   .baa-level {
     display: none;
   }
@@ -242,7 +236,7 @@
 }
 
 /* The number of arrows is enough where the marks do not fit. */
-@media (max-width: 23rem) {
+@container baa (max-width: 23rem) {
   .baa-arrow-marks {
     display: none;
   }
@@ -258,6 +252,18 @@
   color: #1f2a33;
   text-align: center;
   white-space: normal;
+}
+
+/* A modal dialog is laid out on the screen itself, so it needs its own turn. */
+@media (orientation: portrait) {
+  .baa-touch .baa-dialog {
+    inset: 50% auto auto 50%;
+    width: min(22rem, calc(100dvh - 2rem));
+    max-width: none;
+    max-height: calc(100dvw - 1rem);
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
 }
 
 .baa-dialog::backdrop {
