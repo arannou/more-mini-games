@@ -4,6 +4,8 @@ import type { LevelView } from './rules';
 export interface DialogActions {
   readonly onResume: () => void;
   readonly onNextLevel: () => void;
+  /** Starts the lost level again, with the score it started with. */
+  readonly onRetry: () => void;
   /** Starts a new game at the first level. */
   readonly onRestart: () => void;
   readonly onQuit: () => void;
@@ -50,16 +52,27 @@ export class GameDialog {
 
   openResult(level: LevelView): void {
     const won = level.phase === 'won';
-    const canContinue = won && !level.isLast;
     const target = level.bubbles.length > 0 ? 'bubble' : 'red balloon';
+    const restart = (): void => this.close(this.actions.onRestart);
+    const main = (label: string, onClick: () => void): HTMLElement =>
+      button('baa-button baa-button-main', label, onClick);
+    const quit = button('baa-button', 'Quit', () => this.close(this.actions.onQuit));
+    let choices: HTMLElement[];
+    if (won && !level.isLast) {
+      choices = [main('Next level', () => this.close(this.actions.onNextLevel)), quit];
+    } else if (!won && level.number > 1) {
+      choices = [
+        main(`Retry level ${level.number}`, () => this.close(this.actions.onRetry)),
+        el('div', 'baa-dialog-row', button('baa-button', 'New game', restart), quit),
+      ];
+    } else {
+      choices = [main('Play again', restart), quit];
+    }
     this.show(won ? `Level ${level.number} complete!` : 'Out of arrows', undefined, [
       el('p', 'baa-final-score', `Total score: ${level.score}`),
       ...(won ? [] : [el('p', '', `You ran out of arrows before popping every ${target}.`)]),
       el('p', '', describePoints(level)),
-      canContinue
-        ? button('baa-button baa-button-main', 'Next level', () => this.close(this.actions.onNextLevel))
-        : button('baa-button baa-button-main', 'Play again', () => this.close(this.actions.onRestart)),
-      button('baa-button', 'Quit', () => this.close(this.actions.onQuit)),
+      ...choices,
     ]);
   }
 

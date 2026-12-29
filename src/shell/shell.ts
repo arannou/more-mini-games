@@ -1,15 +1,18 @@
 import { el } from '../dom';
-import type { GameDefinition, GameHandle } from '../games/types';
+import type { GameDefinition, GameHandle, SoundSettings } from '../games/types';
 import { ROUTE_DEPTH, resolveRoute, type Route } from './route';
-import { collectionScreen, detailScreen, loadingScreen, type Screen } from './screens';
+import { collectionScreen, detailScreen, loadingScreen, settingsScreen, type Screen } from './screens';
+import { createSoundSettingsStore } from './sound-settings';
+import { playVolumeSample } from './volume-sample';
 
 const APP_TITLE = 'More mini games';
 
 /**
- * Navigation between the collection, a game's detail page and the running game.
+ * Navigation between the collection, the settings, a game's detail page and the running game.
  * Each has its own browser history entry, so Back goes back one screen.
  */
 export function startShell(root: HTMLElement, games: readonly GameDefinition[]): void {
+  const soundSettings = createSoundSettingsStore();
   /** Identifies the latest launch, so that a cancelled one cannot start a game later. */
   let currentLaunch = 0;
   let running: GameHandle | undefined;
@@ -17,8 +20,8 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
   let leaving = false;
   /** Back was used during the game, which has not been asked to quit yet. */
   let backPressed = false;
-  /** The game last looked at, whose icon gets the focus back in the collection. */
-  let lastGame: GameDefinition | undefined;
+  /** The screen last opened from the collection, whose button gets the focus back there. */
+  let lastOpened: GameDefinition | 'settings' | undefined;
   /** Shown once, on the detail page a failed launch returns to. */
   let launchError: string | undefined;
 
@@ -30,19 +33,34 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
   }
 
   function showCollection(focus = true): void {
-    show(collectionScreen(games, (game) => open('detail', game), lastGame), APP_TITLE, focus);
+    const actions = {
+      onSelect: (game: GameDefinition) => open({ screen: 'detail', gameId: game.id }),
+      onSettings: () => open({ screen: 'settings' }),
+    };
+    show(collectionScreen(games, actions, lastOpened), APP_TITLE, focus);
+  }
+
+  function showSettings(): void {
+    const actions = {
+      onBack: () => leaveTo('collection'),
+      onSoundChange: (sound: SoundSettings) => soundSettings.set(sound),
+      onSoundChosen: () => playVolumeSample(soundSettings.get()),
+    };
+    show(settingsScreen(soundSettings.get(), actions), `Settings – ${APP_TITLE}`);
   }
 
   function showDetail(game: GameDefinition): void {
-    const actions = { onBack: () => leaveTo('collection'), onPlay: () => open('game', game) };
+    const actions = {
+      onBack: () => leaveTo('collection'),
+      onPlay: () => open({ screen: 'game', gameId: game.id }),
+    };
     show(detailScreen(game, actions, launchError), `${game.title} – ${APP_TITLE}`);
     launchError = undefined;
   }
 
   /** Goes one screen further. */
-  function open(screen: 'detail' | 'game', game: GameDefinition): void {
+  function open(route: Route): void {
     if (leaving) return;
-    const route: Route = { screen, gameId: game.id };
     history.pushState(route, '');
     showCurrentEntry();
   }
@@ -65,11 +83,16 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
     // Whatever was loading is no longer wanted.
     currentLaunch += 1;
     const { screen, game } = resolveRoute(history.state, games);
+    if (screen === 'settings') {
+      lastOpened = 'settings';
+      showSettings();
+      return;
+    }
     if (!game) {
       showCollection();
       return;
     }
-    lastGame = game;
+    lastOpened = game;
     if (screen === 'game') void play(game);
     else showDetail(game);
   }
@@ -84,7 +107,7 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
 
       const container = el('div', 'game-container');
       root.replaceChildren(container);
-      running = launch({ container, onQuit: () => leaveTo('collection') });
+      running = launch({ container, onQuit: () => leaveTo('collection'), sound: soundSettings.get() });
     } catch (error) {
       if (thisLaunch !== currentLaunch) return;
       console.error(`Could not start ${game.id}`, error);
@@ -114,7 +137,7 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
   const initial = resolveRoute(history.state, games);
   if (initial.screen === 'game') {
     leaveTo('detail');
-  } else if (initial.game) {
+  } else if (initial.screen !== 'collection') {
     showCurrentEntry();
   } else {
     // Leave the focus at the top of the document on the first visit.

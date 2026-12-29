@@ -33,7 +33,7 @@ answer otherwise.
 6. There is no way to aim or shoot with a keyboard. Is one needed?
 
    Answer: Yes. Tracked in
-   [MG-013](../specifications/features/backlog/MG-013-play-bow-and-arrow-with-a-keyboard.md).
+   [MG-013](../specifications/features/done/MG-013-play-bow-and-arrow-with-a-keyboard.md).
 
 7. MG-004: after level 1 is complete, does level 2 start by itself, or after
    the player presses a "Next level" button?

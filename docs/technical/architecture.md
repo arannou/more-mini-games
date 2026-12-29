@@ -4,20 +4,21 @@
 
 The web app is built with Vite and strict TypeScript, tested with Vitest
 and checked with ESLint.
-There is no Capacitor project, saved data or sound yet, so the platform
-adapters below are still an intention.
+There is no Capacitor project yet, so the native platform adapters below are
+still an intention. The only saved data is the sound settings.
 
 | Path                       | Responsibility                                            |
 | -------------------------- | --------------------------------------------------------- |
-| `src/shell/`               | Collection, detail and loading screens, in plain HTML     |
+| `src/shell/`               | Collection, settings, detail and loading screens, in HTML |
+| `src/audio/`               | Playing synthesised sounds with the Web Audio API         |
 | `src/games/types.ts`       | Contract between the shell and a game                     |
 | `src/games/registry.ts`    | Games listed in the collection                            |
 | `src/games/bow-and-arrow/` | One game: definition, rules, Phaser scene, HTML interface |
 
 - The registry holds descriptions only. A game's code and Phaser are fetched
   with a dynamic import when the player chooses Play.
-- `launch()` receives a container and an `onQuit` callback, and returns a
-  handle with `destroy()` and `requestQuit()`. The game asks to quit; the shell
+- `launch()` receives a container, an `onQuit` callback and the sound settings,
+  and returns a handle with `destroy()` and `requestQuit()`. The game asks to quit; the shell
   destroys it and shows the collection.
 - Each shell screen has its own browser history entry, described by
   `src/shell/route.ts`, and the URL never changes. When Back is used during a
@@ -31,8 +32,20 @@ adapters below are still an intention.
 - In Bow and arrow, `rules.ts` has no Phaser or browser dependency. The scene
   draws the level state. The status bar, menu and touch buttons are HTML, and
   `controls.ts` turns mouse and touch events into actions on the level.
+  `keyboard.ts` does the same for keys, and is tested without a browser.
 - The play area is always 960 units wide. Its height follows the shape of the
   screen, between 340 and 1200 units.
+- `src/shell/sound-settings.ts` keeps the sound settings in `localStorage` and
+  validates what it reads. If storage is blocked, they last until the page closes.
+  Games never read storage themselves.
+- `src/audio/sound-output.ts` owns an `AudioContext`: one per running game, created
+  only when sound is on and closed when the game is destroyed. It resumes on user
+  gestures, is suspended while the page is hidden, and limits the level so that
+  sounds played together do not distort. If audio fails, the game stays silent.
+- Phaser's audio is off. Bow and arrow's sounds are synthesised by
+  `sound-effects.ts`, so there are no audio files. On each frame, `level-sounds.ts`
+  compares the level with its previous state to find which sounds to play, and
+  `rules.ts` knows nothing about sound.
 - On touch devices the game is always shown sideways. When the screen is
   upright, CSS turns the game and its dialogs a quarter turn, because browsers
   such as Safari on iPhone cannot lock the orientation. `launch.ts` measures

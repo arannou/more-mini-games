@@ -8,7 +8,7 @@ choice is given, it stays until you answer otherwise.
    be able to retry level 2 directly?
 
    Answer: Yes. Tracked in
-   [MG-014](../specifications/features/backlog/MG-014-retry-a-lost-level.md).
+   [MG-014](../specifications/features/done/MG-014-retry-a-lost-level.md).
 
 2. MG-013: which keys should load and shoot? Up and Down move the archer, and
    Space already opens the menu. Suggestion: Left to load, and hold then release

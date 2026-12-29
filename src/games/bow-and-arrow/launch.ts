@@ -3,14 +3,18 @@ import type { GameHandle, GameLaunchOptions } from '../types';
 import { attachMouseControls, attachTouchControls, type ControlActions } from './controls';
 import './bow-and-arrow.css';
 import { GameDialog } from './game-dialog';
+import { createGameSounds } from './game-sounds';
+import { KeyboardControls } from './keyboard';
 import { LevelScene } from './level-scene';
-import { Level, WORLD_WIDTH, clampWorldHeight } from './rules';
+import { Level, MAX_STEP_SECONDS, WORLD_WIDTH, clampWorldHeight } from './rules';
 import { createView, type GameView } from './view';
 
 /** Sharper than this costs a lot of drawing for little visible gain. */
 const MAX_PIXEL_RATIO = 2;
 /** Share of the move area's height that takes the archer from one edge to the other. */
 const MOVE_AREA_SHARE = 0.75;
+/** World units per second the archer moves while an arrow key is held. */
+const KEY_MOVE_SPEED = 300;
 
 interface StageSize {
   readonly width: number;
@@ -18,7 +22,7 @@ interface StageSize {
   readonly worldHeight: number;
 }
 
-export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
+export function launch({ container, onQuit, sound }: GameLaunchOptions): GameHandle {
   const useTouch = window.matchMedia('(pointer: coarse)').matches;
   // On an upright phone, the style sheet turns the game a quarter turn clockwise.
   const upright = window.matchMedia('(orientation: portrait)');
@@ -30,10 +34,15 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
   let stageSize = fitStage(view);
   let level = new Level(stageSize.worldHeight);
 
+  const sounds = createGameSounds(sound, signal);
+
   const dialog = new GameDialog(view.root, {
     onResume: () => {},
     onNextLevel: () => {
       level = new Level(stageSize.worldHeight, level.number + 1, level.score);
+    },
+    onRetry: () => {
+      level = new Level(stageSize.worldHeight, level.number, level.startScore);
     },
     onRestart: () => {
       level = new Level(stageSize.worldHeight);
@@ -53,9 +62,16 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
       level.moveArcher(pixels * unitsPerPixel);
     },
   };
-  const controls = view.touch
+  const pointer = view.touch
     ? attachTouchControls(view.touch, actions, (event) => (upright.matches ? -event.clientX : event.clientY), signal)
     : attachMouseControls(view.field, actions, signal);
+  const keyboard = new KeyboardControls({ ...actions, openMenu: () => openMenu() }, () => !dialog.isOpen);
+  const controls = {
+    reset: (): void => {
+      pointer.reset();
+      keyboard.reset();
+    },
+  };
 
   const openMenu = (): void => {
     if (dialog.isOpen) return;
@@ -64,7 +80,11 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
   };
 
   const advance = (seconds: number): void => {
-    if (!dialog.isOpen && !document.hidden) level.update(seconds);
+    if (!dialog.isOpen && !document.hidden) {
+      level.moveArcher(keyboard.direction * KEY_MOVE_SPEED * Math.min(seconds, MAX_STEP_SECONDS));
+      level.update(seconds);
+    }
+    sounds.update(level, dialog.isOpen);
     view.update(level);
     if (level.phase !== 'playing' && !dialog.isOpen) {
       controls.reset();
@@ -74,20 +94,8 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
 
   view.menuButton.addEventListener('click', openMenu, { signal });
   view.root.addEventListener('contextmenu', (event) => event.preventDefault(), { signal });
-  window.addEventListener(
-    'keydown',
-    (event) => {
-      if (event.code !== 'Space') return;
-      if (!dialog.isOpen) {
-        event.preventDefault();
-        openMenu();
-      } else if (event.repeat) {
-        // Holding Space to open the menu must not also press its first button.
-        event.preventDefault();
-      }
-    },
-    { signal },
-  );
+  window.addEventListener('keydown', (event) => keyboard.keyDown(event), { signal });
+  window.addEventListener('keyup', (event) => keyboard.keyUp(event), { signal });
   window.addEventListener('blur', () => controls.reset(), { signal });
   // Turning the phone changes the direction fingers are measured in.
   upright.addEventListener('change', () => controls.reset(), { signal });
@@ -115,6 +123,8 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
     if (destroyed) return;
     destroyed = true;
     listeners.abort();
+    sounds.destroy();
+    controls.reset();
     resizeObserver?.disconnect();
     game?.destroy(true);
     view.root.remove();
@@ -129,7 +139,7 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
       scale: { mode: Scale.NONE },
       backgroundColor: '#8ccbe8',
       scene: new LevelScene(advance, () => level),
-      // Input is handled by the page elements above, and there is no sound yet.
+      // Input is handled by the page elements above, and sounds are made by game-sounds.ts.
       input: { keyboard: false, mouse: false, touch: false, gamepad: false },
       audio: { noAudio: true },
       autoFocus: false,

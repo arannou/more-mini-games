@@ -1,6 +1,6 @@
 # MG-020 — Hear Bow and Arrow sound effects
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -19,15 +19,15 @@ question 2
 
 ## Acceptance criteria
 
-- [ ] Given a level is being played, when an arrow is loaded, the bow is drawn or an
+- [x] Given a level is being played, when an arrow is loaded, the bow is drawn or an
   arrow is shot, then a matching sound plays.
-- [ ] Given an arrow pops a red balloon, then a pop is heard, and a different sound
+- [x] Given an arrow pops a red balloon, then a pop is heard, and a different sound
   is heard for a yellow balloon.
-- [ ] Given a level ends, then a sound tells winning from losing.
-- [ ] Given an arrow pops several balloons, then each pop is heard without the sound
+- [x] Given a level ends, then a sound tells winning from losing.
+- [x] Given an arrow pops several balloons, then each pop is heard without the sound
   becoming distorted.
-- [ ] Given the menu opens or the page is hidden, then sounds stop.
-- [ ] Given sound cannot play, for example because the browser blocks it, then the
+- [x] Given the menu opens or the page is hidden, then sounds stop.
+- [x] Given sound cannot play, for example because the browser blocks it, then the
   game still works normally.
 
 ## Constraints

@@ -26,7 +26,17 @@ export const bowAndArrow: GameDefinition = {
         'Hold the left button to draw the bow.',
         'Keep holding and move up or down to move the archer.',
         'Release the left button to shoot, then load again.',
-        'Press Space to open the menu.',
+        'Press M or Escape to open the menu.',
+      ],
+    },
+    {
+      title: 'With a keyboard',
+      steps: [
+        'Press R to load an arrow.',
+        'Hold Space to draw the bow.',
+        'Hold the Up or Down arrow key to move the archer, even with the bow drawn.',
+        'Release Space to shoot, then load again.',
+        'Press M or Escape to open the menu.',
       ],
     },
     {
