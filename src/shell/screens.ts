@@ -1,5 +1,5 @@
 import { button, el } from '../dom';
-import type { GameDefinition } from '../games/types';
+import type { GameDefinition, SoundSettings } from '../games/types';
 
 export interface Screen {
   readonly element: HTMLElement;
@@ -9,11 +9,13 @@ export interface Screen {
 
 export function collectionScreen(
   games: readonly GameDefinition[],
-  onSelect: (game: GameDefinition) => void,
-  selectedGame?: GameDefinition,
+  actions: { onSelect: (game: GameDefinition) => void; onSettings: () => void },
+  /** What the player comes back from. */
+  origin?: GameDefinition | 'settings',
 ): Screen {
   const heading = pageHeading('More mini games');
-  let focusTarget: HTMLElement = heading;
+  const settings = button('secondary-button', 'Settings', actions.onSettings);
+  let focusTarget: HTMLElement = origin === 'settings' ? settings : heading;
 
   const list = el('ul', 'game-grid');
   // Safari drops list semantics when the bullets are removed.
@@ -24,14 +26,20 @@ export function collectionScreen(
     icon.alt = '';
     icon.width = 112;
     icon.height = 112;
-    const tile = button('game-tile', '', () => onSelect(game));
+    const tile = button('game-tile', '', () => actions.onSelect(game));
     tile.append(icon, el('span', '', game.title));
-    if (game === selectedGame) focusTarget = tile;
+    if (game === origin) focusTarget = tile;
     list.append(el('li', '', tile));
   }
 
   return {
-    element: el('main', 'page', heading, el('p', 'lead', 'Pick a game to see how it plays.'), list),
+    element: el(
+      'main',
+      'page',
+      el('div', 'page-header', heading, settings),
+      el('p', 'lead', 'Pick a game to see how it plays.'),
+      list,
+    ),
     focusTarget,
   };
 }
@@ -76,6 +84,62 @@ export function detailScreen(
       controls,
     ),
     focusTarget: error ? play : heading,
+  };
+}
+
+export function settingsScreen(
+  sound: SoundSettings,
+  actions: {
+    onBack: () => void;
+    onSoundChange: (sound: SoundSettings) => void;
+    /** The player has finished a change and may want to hear it. */
+    onSoundChosen: () => void;
+  },
+): Screen {
+  const heading = pageHeading('Settings');
+
+  const mute = el('input');
+  mute.type = 'checkbox';
+  mute.checked = sound.muted;
+
+  const volume = el('input');
+  volume.type = 'range';
+  volume.id = 'volume';
+  volume.min = '0';
+  volume.max = '100';
+  volume.value = String(sound.volume);
+  const volumeLabel = el('label', '', 'Volume');
+  volumeLabel.htmlFor = volume.id;
+  // Screen readers already announce the slider's own value.
+  const volumeValue = el('span', 'setting-value', volume.value);
+  volumeValue.setAttribute('aria-hidden', 'true');
+
+  const save = (): void => {
+    volumeValue.textContent = volume.value;
+    actions.onSoundChange({ muted: mute.checked, volume: volume.valueAsNumber });
+  };
+  mute.addEventListener('change', () => {
+    save();
+    actions.onSoundChosen();
+  });
+  volume.addEventListener('input', save);
+  volume.addEventListener('change', actions.onSoundChosen);
+
+  return {
+    element: el(
+      'main',
+      'page',
+      button('back-button', 'All games', actions.onBack),
+      heading,
+      el(
+        'section',
+        'settings-group',
+        el('h2', '', 'Sound'),
+        el('label', 'setting', mute, 'Mute'),
+        el('div', 'setting', volumeLabel, volume, volumeValue),
+      ),
+    ),
+    focusTarget: heading,
   };
 }
 

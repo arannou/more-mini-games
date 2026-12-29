@@ -1,6 +1,6 @@
 # MG-008 — Configure sound
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -17,8 +17,8 @@ Source: [Product overview](../../../functional/product.md)
 
 ## Acceptance criteria
 
-- [ ] Given the player opens settings, then sound settings are available.
-- [ ] Given the player changes a supported sound setting, then it affects
+- [x] Given the player opens settings, then sound settings are available.
+- [x] Given the player changes a supported sound setting, then it affects
   audio playback as described by that setting.
 
 ## Constraints
@@ -30,7 +30,7 @@ Source: [Product overview](../../../functional/product.md)
 - Adding new music or sound effects to a mini-game. The sounds of Bow and arrow are
   in MG-020.
 
-## Open questions
+## Answered questions
 
 - Which controls are required (for example, mute, master volume, music, or
   effects)? mute and one volume slider
