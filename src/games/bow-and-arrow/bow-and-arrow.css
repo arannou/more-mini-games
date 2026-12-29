@@ -272,6 +272,13 @@
   gap: 0.75rem;
 }
 
+/* Side by side, so that three choices still fit on a phone held sideways. */
+.baa-dialog-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
 .baa-dialog p {
   margin: 0;
 }

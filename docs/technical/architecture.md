@@ -31,6 +31,7 @@ adapters below are still an intention.
 - In Bow and arrow, `rules.ts` has no Phaser or browser dependency. The scene
   draws the level state. The status bar, menu and touch buttons are HTML, and
   `controls.ts` turns mouse and touch events into actions on the level.
+  `keyboard.ts` does the same for keys, and is tested without a browser.
 - The play area is always 960 units wide. Its height follows the shape of the
   screen, between 340 and 1200 units.
 - On touch devices the game is always shown sideways. When the screen is
