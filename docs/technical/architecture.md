@@ -32,6 +32,7 @@ still an intention. The only saved data is the sound settings.
 - In Bow and arrow, `rules.ts` has no Phaser or browser dependency. The scene
   draws the level state. The status bar, menu and touch buttons are HTML, and
   `controls.ts` turns mouse and touch events into actions on the level.
+  `keyboard.ts` does the same for keys, and is tested without a browser.
 - The play area is always 960 units wide. Its height follows the shape of the
   screen, between 340 and 1200 units.
 - `src/shell/sound-settings.ts` keeps the sound settings in `localStorage` and
