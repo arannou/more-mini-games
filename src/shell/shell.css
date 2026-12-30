@@ -53,6 +53,14 @@ h1:focus {
   line-height: 1.2;
 }
 
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
 .lead {
   margin: 0.5rem 0 1.75rem;
   color: var(--muted);
@@ -190,6 +198,51 @@ h1:focus {
 .control-scheme ul {
   margin: 0;
   padding-left: 1.25rem;
+}
+
+.settings-group {
+  max-width: 32rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.settings-group h2 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  font-weight: 600;
+}
+
+.setting input {
+  accent-color: var(--accent);
+}
+
+.setting [type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+}
+
+.setting [type='range'] {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  margin: 0;
+}
+
+.setting-value {
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .loading {

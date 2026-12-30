@@ -3,6 +3,7 @@ import type { GameHandle, GameLaunchOptions } from '../types';
 import { attachMouseControls, attachTouchControls, type ControlActions } from './controls';
 import './bow-and-arrow.css';
 import { GameDialog } from './game-dialog';
+import { createGameSounds } from './game-sounds';
 import { KeyboardControls } from './keyboard';
 import { LevelScene } from './level-scene';
 import { Level, MAX_STEP_SECONDS, WORLD_WIDTH, clampWorldHeight } from './rules';
@@ -21,7 +22,7 @@ interface StageSize {
   readonly worldHeight: number;
 }
 
-export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
+export function launch({ container, onQuit, sound }: GameLaunchOptions): GameHandle {
   const useTouch = window.matchMedia('(pointer: coarse)').matches;
   // On an upright phone, the style sheet turns the game a quarter turn clockwise.
   const upright = window.matchMedia('(orientation: portrait)');
@@ -32,6 +33,8 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
   container.append(view.root);
   let stageSize = fitStage(view);
   let level = new Level(stageSize.worldHeight);
+
+  const sounds = createGameSounds(sound, signal);
 
   const dialog = new GameDialog(view.root, {
     onResume: () => {},
@@ -81,6 +84,7 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
       level.moveArcher(keyboard.direction * KEY_MOVE_SPEED * Math.min(seconds, MAX_STEP_SECONDS));
       level.update(seconds);
     }
+    sounds.update(level, dialog.isOpen);
     view.update(level);
     if (level.phase !== 'playing' && !dialog.isOpen) {
       controls.reset();
@@ -119,6 +123,7 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
     if (destroyed) return;
     destroyed = true;
     listeners.abort();
+    sounds.destroy();
     controls.reset();
     resizeObserver?.disconnect();
     game?.destroy(true);
@@ -134,7 +139,7 @@ export function launch({ container, onQuit }: GameLaunchOptions): GameHandle {
       scale: { mode: Scale.NONE },
       backgroundColor: '#8ccbe8',
       scene: new LevelScene(advance, () => level),
-      // Input is handled by the page elements above, and there is no sound yet.
+      // Input is handled by the page elements above, and sounds are made by game-sounds.ts.
       input: { keyboard: false, mouse: false, touch: false, gamepad: false },
       audio: { noAudio: true },
       autoFocus: false,

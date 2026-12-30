@@ -17,6 +17,10 @@ describe('resolveRoute', () => {
     expect(resolveRoute({ screen, gameId: 'test-game' }, [game])).toEqual({ screen, game });
   });
 
+  it('finds the settings', () => {
+    expect(resolveRoute({ screen: 'settings' }, [game])).toEqual({ screen: 'settings' });
+  });
+
   it.each([
     null,
     undefined,

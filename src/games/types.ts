@@ -10,11 +10,20 @@ export interface GameHandle {
   requestQuit(onConfirm: () => void): void;
 }
 
+/** What the player chose in the settings. */
+export interface SoundSettings {
+  readonly muted: boolean;
+  /** From 0 (silent) to 100 (loudest). */
+  readonly volume: number;
+}
+
 export interface GameLaunchOptions {
   /** Empty element the game fills. The game must leave it empty when destroyed. */
   readonly container: HTMLElement;
   /** Called when the player quits from the game's own menu. The caller then destroys the game. */
   readonly onQuit: () => void;
+  /** Must be respected by every sound the game makes. */
+  readonly sound: SoundSettings;
 }
 
 /** Starts the game, or throws after cleaning up if it cannot start. */
