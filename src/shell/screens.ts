@@ -1,5 +1,6 @@
 import { button, el } from '../dom';
 import type { GameDefinition, SoundSettings } from '../games/types';
+import type { DisplaySettings, Theme } from './display-settings';
 
 export interface Screen {
   readonly element: HTMLElement;
@@ -89,11 +90,13 @@ export function detailScreen(
 
 export function settingsScreen(
   sound: SoundSettings,
+  display: DisplaySettings,
   actions: {
     onBack: () => void;
     onSoundChange: (sound: SoundSettings) => void;
     /** The player has finished a change and may want to hear it. */
     onSoundChosen: () => void;
+    onDisplayChange: (display: DisplaySettings) => void;
   },
 ): Screen {
   const heading = pageHeading('Settings');
@@ -125,6 +128,17 @@ export function settingsScreen(
   volume.addEventListener('input', save);
   volume.addEventListener('change', actions.onSoundChosen);
 
+  const themeOption = (theme: Theme, label: string): HTMLElement => {
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = 'theme';
+    radio.value = theme;
+    radio.checked = display.theme === theme;
+    // Only the option being selected reports a change, not the one it replaces.
+    radio.addEventListener('change', () => actions.onDisplayChange({ theme }));
+    return el('label', 'setting', radio, label);
+  };
+
   return {
     element: el(
       'main',
@@ -137,6 +151,12 @@ export function settingsScreen(
         el('h2', '', 'Sound'),
         el('label', 'setting', mute, 'Mute'),
         el('div', 'setting', volumeLabel, volume, volumeValue),
+      ),
+      el(
+        'section',
+        'settings-group',
+        el('h2', '', 'Display'),
+        el('fieldset', '', el('legend', '', 'Theme'), themeOption('light', 'Light'), themeOption('dark', 'Dark')),
       ),
     ),
     focusTarget: heading,

@@ -5,7 +5,7 @@
 The web app is built with Vite and strict TypeScript, tested with Vitest
 and checked with ESLint.
 There is no Capacitor project yet, so the native platform adapters below are
-still an intention. The only saved data is the sound settings.
+still an intention. The only saved data is the sound and display settings.
 
 | Path                       | Responsibility                                            |
 | -------------------------- | --------------------------------------------------------- |
@@ -38,6 +38,9 @@ still an intention. The only saved data is the sound settings.
 - `src/shell/sound-settings.ts` keeps the sound settings in `localStorage` and
   validates what it reads. If storage is blocked, they last until the page closes.
   Games never read storage themselves.
+- `src/shell/display-settings.ts` does the same for the light or dark theme, and
+  applies it as `data-theme` on `<html>`. The colours are properties in `shell.css`:
+  use them for anything new in the shell. The theme does not affect games.
 - `src/audio/sound-output.ts` owns an `AudioContext`: one per running game, created
   only when sound is on and closed when the game is destroyed. It resumes on user
   gestures, is suspended while the page is hidden, and limits the level so that

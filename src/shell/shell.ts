@@ -1,5 +1,6 @@
 import { el } from '../dom';
 import type { GameDefinition, GameHandle, SoundSettings } from '../games/types';
+import { applyDisplaySettings, createDisplaySettingsStore, type DisplaySettings } from './display-settings';
 import { ROUTE_DEPTH, resolveRoute, type Route } from './route';
 import { collectionScreen, detailScreen, loadingScreen, settingsScreen, type Screen } from './screens';
 import { createSoundSettingsStore } from './sound-settings';
@@ -13,6 +14,8 @@ const APP_TITLE = 'More mini games';
  */
 export function startShell(root: HTMLElement, games: readonly GameDefinition[]): void {
   const soundSettings = createSoundSettingsStore();
+  const displaySettings = createDisplaySettingsStore();
+  applyDisplaySettings(displaySettings.get());
   /** Identifies the latest launch, so that a cancelled one cannot start a game later. */
   let currentLaunch = 0;
   let running: GameHandle | undefined;
@@ -45,8 +48,12 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
       onBack: () => leaveTo('collection'),
       onSoundChange: (sound: SoundSettings) => soundSettings.set(sound),
       onSoundChosen: () => playVolumeSample(soundSettings.get()),
+      onDisplayChange: (display: DisplaySettings) => {
+        displaySettings.set(display);
+        applyDisplaySettings(display);
+      },
     };
-    show(settingsScreen(soundSettings.get(), actions), `Settings – ${APP_TITLE}`);
+    show(settingsScreen(soundSettings.get(), displaySettings.get(), actions), `Settings – ${APP_TITLE}`);
   }
 
   function showDetail(game: GameDefinition): void {

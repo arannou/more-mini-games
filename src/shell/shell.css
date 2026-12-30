@@ -5,11 +5,30 @@
   --text: #1f2a33;
   --muted: #4d5b66;
   --accent: #1c6390;
-  --accent-dark: #144a6d;
+  --accent-hover: #144a6d;
+  --on-accent: #ffffff;
   --border: #c5d3de;
+  --tile-hover: #dde8f0;
+  --picture: #cfe3ee;
+  --error: #b3261e;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #10191f;
+  --surface: #1b2831;
+  --text: #e6edf2;
+  --muted: #a9b8c4;
+  --accent: #7cc0ee;
+  --accent-hover: #a3d4f5;
+  --on-accent: #0c1a24;
+  --border: #40525f;
+  --tile-hover: #253642;
+  --picture: #253642;
+  --error: #ff8a80;
 }
 
 *,
@@ -89,7 +108,7 @@ h1:focus {
 }
 
 .game-tile:hover {
-  background: #dde8f0;
+  background: var(--tile-hover);
 }
 
 .game-icon {
@@ -135,7 +154,7 @@ h1:focus {
   width: 100%;
   height: auto;
   border-radius: 0.75rem;
-  background: #cfe3ee;
+  background: var(--picture);
 }
 
 .intro p {
@@ -153,12 +172,12 @@ h1:focus {
 
 .primary-button {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font-size: 1.125rem;
 }
 
 .primary-button:hover {
-  background: var(--accent-dark);
+  background: var(--accent-hover);
 }
 
 .secondary-button {
@@ -168,7 +187,7 @@ h1:focus {
 
 .error {
   padding: 0.75rem 1rem;
-  border-left: 4px solid #b3261e;
+  border-left: 4px solid var(--error);
   background: var(--surface);
 }
 
@@ -214,6 +233,18 @@ h1:focus {
   font-size: 1.375rem;
 }
 
+.settings-group fieldset {
+  min-width: 0;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-group legend {
+  padding: 0;
+  color: var(--muted);
+}
+
 .setting {
   display: flex;
   align-items: center;
@@ -226,7 +257,9 @@ h1:focus {
   accent-color: var(--accent);
 }
 
-.setting [type='checkbox'] {
+.setting [type='checkbox'],
+.setting [type='radio'] {
+  flex: none;
   width: 1.5rem;
   height: 1.5rem;
   margin: 0;
@@ -256,6 +289,8 @@ h1:focus {
 .game-container {
   position: fixed;
   inset: 0;
+  /* The theme is for the collection only: games look the same in both. */
+  color-scheme: light;
 }
 
 @media (min-width: 48rem) {
