@@ -13,9 +13,9 @@ export interface GameSounds {
   destroy(): void;
 }
 
-/** Balloons popped in the same frame are heard one after the other. */
+/** Balloons or bubbles popped in the same frame are heard one after the other. */
 const POP_INTERVAL_SECONDS = 0.045;
-/** Red pops closer than this climb the scale together. */
+/** Pops of targets closer than this climb the scale together. */
 const STREAK_MS = 500;
 /** Semitones above the first pop: a pentatonic scale, pleasant in any combination. */
 const STREAK_SCALE = [0, 2, 4, 7, 9, 12];
@@ -40,7 +40,7 @@ export function createGameSounds(settings: SoundSettings, signal: AbortSignal): 
   }
 
   function play(name: SoundName, delay: number): Voice {
-    const pitch = name === 'popRed' ? streakPitch() : 1;
+    const pitch = name === 'popRed' || name === 'popBubble' ? streakPitch() : 1;
     return output.play((context, destination, start) =>
       SOUND_EFFECTS[name](context, destination, start + delay, pitch),
     );
@@ -65,7 +65,7 @@ export function createGameSounds(settings: SoundSettings, signal: AbortSignal): 
       }
       let pops = 0;
       for (const name of sounds) {
-        const isPop = name === 'popRed' || name === 'popYellow';
+        const isPop = name === 'popRed' || name === 'popYellow' || name === 'popBubble';
         const voice = play(name, isPop ? pops * POP_INTERVAL_SECONDS : 0);
         if (isPop) pops += 1;
         if (name === 'draw') drawing = voice;

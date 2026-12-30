@@ -52,6 +52,7 @@ export class GameDialog {
 
   openResult(level: LevelView): void {
     const won = level.phase === 'won';
+    const target = level.bubbles.length > 0 ? 'bubble' : 'red balloon';
     const restart = (): void => this.close(this.actions.onRestart);
     const main = (label: string, onClick: () => void): HTMLElement =>
       button('baa-button baa-button-main', label, onClick);
@@ -69,7 +70,7 @@ export class GameDialog {
     }
     this.show(won ? `Level ${level.number} complete!` : 'Out of arrows', undefined, [
       el('p', 'baa-final-score', `Total score: ${level.score}`),
-      ...(won ? [] : [el('p', '', 'You ran out of arrows before popping every red balloon.')]),
+      ...(won ? [] : [el('p', '', `You ran out of arrows before popping every ${target}.`)]),
       el('p', '', describePoints(level)),
       ...choices,
     ]);

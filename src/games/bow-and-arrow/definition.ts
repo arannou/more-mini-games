@@ -9,6 +9,7 @@ export const bowAndArrow: GameDefinition = {
     'Red balloons drift up into the sky, and you have fifteen arrows to pop them all.',
     'An arrow flies straight through every balloon in its path, so wait for the right moment: each arrow you save earns a bonus.',
     'In the second level, the balloons are scattered and some are yellow, marked with a cross. Avoid the yellow ones: popping one costs you points.',
+    'In the third level, fifteen butterflies are trapped in bouncing bubbles. Pop the bubbles to set them free.',
   ],
   iconUrl,
   picture: {

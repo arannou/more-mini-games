@@ -3,7 +3,7 @@
  * schedules its nodes and lets them end by themselves.
  */
 
-export type SoundName = 'load' | 'draw' | 'shoot' | 'popRed' | 'popYellow' | 'won' | 'lost';
+export type SoundName = 'load' | 'draw' | 'shoot' | 'popRed' | 'popYellow' | 'popBubble' | 'won' | 'lost';
 
 /** @param pitch Multiplies the frequencies that give the effect its note. */
 type Effect = (context: BaseAudioContext, destination: AudioNode, start: number, pitch: number) => void;
@@ -77,6 +77,28 @@ export const SOUND_EFFECTS: Readonly<Record<SoundName, Effect>> = {
     filter.connect(destination);
     tone(context, filter, { type: 'square', from: 247, start: start + 0.03, duration: 0.15, peak: 0.26 });
     tone(context, filter, { type: 'square', from: 175, to: 160, start: start + 0.17, duration: 0.28, peak: 0.28 });
+  },
+
+  /** A wet, rising blip, then the butterfly's wings fluttering away. */
+  popBubble: (context, destination, start, pitch) => {
+    tone(context, destination, {
+      type: 'sine',
+      from: 420 * pitch,
+      to: 1150 * pitch,
+      start,
+      duration: 0.1,
+      peak: 0.5,
+    });
+    for (let beat = 0; beat < 4; beat += 1) {
+      noise(context, destination, {
+        filter: 'bandpass',
+        from: 2400 + beat * 300,
+        start: start + 0.12 + beat * 0.055,
+        duration: 0.035,
+        peak: 0.2 - beat * 0.04,
+        attack: 0.012,
+      });
+    }
   },
 
   won: (context, destination, start) => {

@@ -76,6 +76,15 @@ describe('soundsSince', () => {
     ).toEqual([]);
   });
 
+  it('gives every popped bubble its sound, once', () => {
+    const level = new Level(HEIGHT, 3, 0, () => 0.5);
+    level.bubbles.forEach((bubble, index) => {
+      bubble.status = index < 2 ? 'bouncing' : 'gone';
+    });
+    level.flyingArrows.push({ x: ARROW_START_X, y: HEIGHT / 2 });
+    expect(playToEnd(level)).toEqual(['popBubble', 'popBubble', 'won']);
+  });
+
   it('ends a won level with the winning sound', () => {
     const level = new Level(HEIGHT);
     // Each balloon rises to the height of the arrow just as it arrives.

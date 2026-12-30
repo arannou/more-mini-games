@@ -11,6 +11,9 @@ import {
   BALLOON_RADIUS_Y,
   BALLOON_RISE_SPEED,
   BALLOON_TAIL,
+  BUBBLE_RADIUS,
+  BUBBLE_SPEED,
+  BUTTERFLY_SPEED,
   Level,
   MAX_STEP_SECONDS,
   MAX_WORLD_HEIGHT,
@@ -302,7 +305,7 @@ describe('level 2', () => {
 
   it('has 10 red and 3 yellow balloons, with yellow ones between red ones', () => {
     const level = new Level(HEIGHT, 2);
-    expect(level).toMatchObject({ number: 2, name: 'More target practice', isLast: true, arrowsLeft: 15 });
+    expect(level).toMatchObject({ number: 2, name: 'More target practice', isLast: false, arrowsLeft: 15 });
     expect(byColor(level, 'red')).toHaveLength(10);
     expect(byColor(level, 'yellow')).toHaveLength(3);
     level.balloons.forEach((balloon, index) => {
@@ -405,9 +408,175 @@ describe('level 2', () => {
     expect(level).toMatchObject({ phase: 'lost', bonus: 0, score: 80 });
   });
 
-  it('follows level 1 and is the last one', () => {
+  it('follows level 1', () => {
     expect(new Level(HEIGHT)).toMatchObject({ number: 1, isLast: false, startScore: 0 });
-    expect(() => new Level(HEIGHT, 3)).toThrow(RangeError);
+  });
+});
+
+describe('level 3', () => {
+  /** A repeatable stand-in for Math.random. */
+  function seeded(seed = 1): () => number {
+    let state = seed;
+    return () => {
+      state = (state * 16_807) % 2_147_483_647;
+      return state / 2_147_483_647;
+    };
+  }
+
+  const start = (height = HEIGHT, score = 0): Level => new Level(height, 3, score, seeded());
+
+  /** Leaves only these bubbles, by column. */
+  function keepOnly(level: Level, ...columns: number[]): void {
+    level.bubbles.forEach((bubble, index) => {
+      if (!columns.includes(index)) bubble.status = 'gone';
+    });
+  }
+
+  it('is the last level, with the score carried over, 15 arrows and 15 bubbles', () => {
+    const level = start(HEIGHT, 195);
+    expect(level).toMatchObject({ name: 'Bouncing bubbles', isLast: true, score: 195, arrowsLeft: 15, balloons: [] });
+    expect(level.bubbles).toHaveLength(15);
+    expect(() => new Level(HEIGHT, 4)).toThrow(RangeError);
+  });
+
+  it.each([MIN_WORLD_HEIGHT, MAX_WORLD_HEIGHT])('starts with whole bubbles at random heights, at height %d', (height) => {
+    const { bubbles } = start(height);
+    for (let i = 1; i < bubbles.length; i += 1) {
+      expect(bubbles[i]!.x - bubbles[i - 1]!.x).toBeGreaterThan(2 * BUBBLE_RADIUS);
+    }
+    expect(bubbles[0]!.x - BUBBLE_RADIUS).toBeGreaterThan(ARROW_START_X);
+    expect(bubbles.at(-1)!.x + BUBBLE_RADIUS).toBeLessThan(WORLD_WIDTH);
+    expect(new Set(bubbles.map(({ y }) => y)).size).toBe(15);
+    expect(bubbles.map(({ y }) => y)).not.toEqual(new Level(height, 3, 0, seeded(2)).bubbles.map(({ y }) => y));
+
+    // The random source covers the whole height, and no more.
+    expect(new Level(height, 3, 0, () => 0).bubbles[0]!.y).toBe(BUBBLE_RADIUS);
+    expect(new Level(height, 3, 0, () => 1).bubbles[0]!.y).toBe(height - BUBBLE_RADIUS);
+  });
+
+  it('starts every bubble upwards at the same speed', () => {
+    const level = new Level(HEIGHT, 3, 0, () => 0.5);
+    level.update(FRAME);
+    for (const { y } of level.bubbles) expect(HEIGHT / 2 - y).toBeCloseTo(BUBBLE_SPEED * FRAME);
+  });
+
+  it.each([MIN_WORLD_HEIGHT, MAX_WORLD_HEIGHT])('bounces whole bubbles off both edges, at height %d', (height) => {
+    const level = start(height);
+    const startYs = level.bubbles.map(({ y }) => y);
+    const columns = level.bubbles.map(({ x }) => x);
+    const seen = level.bubbles.map(() => new Set<number>());
+    const period = (2 * (height - 2 * BUBBLE_RADIUS)) / BUBBLE_SPEED;
+    const steps = Math.ceil(period / FRAME);
+    for (let i = 0; i < steps; i += 1) {
+      level.update(period / steps);
+      level.bubbles.forEach(({ y, direction }, index) => {
+        expect(y).toBeGreaterThanOrEqual(BUBBLE_RADIUS);
+        expect(y).toBeLessThanOrEqual(height - BUBBLE_RADIUS);
+        seen[index]!.add(direction);
+      });
+    }
+    // Up and down once, so back at the start: no speed or time is lost in a bounce.
+    level.bubbles.forEach(({ y }, index) => expect(y).toBeCloseTo(startYs[index]!, 4));
+    expect(level.bubbles.map(({ x }) => x)).toEqual(columns);
+    expect(seen.every(({ size }) => size === 2)).toBe(true);
+  });
+
+  it('pops every bubble in the path of an arrow, for 30 points each', () => {
+    const level = start();
+    keepOnly(level, 0, 1, 2, 14);
+    for (const bubble of level.bubbles) bubble.y = level.archerY;
+    level.bubbles[14]!.y = HEIGHT - BUBBLE_RADIUS;
+    fire(level);
+    runUntil(level, () => level.flyingArrows.length === 0);
+    expect(level.bubbles.filter(({ status }) => status === 'freed' || status === 'gone')).toHaveLength(14);
+    expect(level).toMatchObject({ phase: 'playing', score: 90 });
+  });
+
+  it.each([1 / 240, 1 / 60, 1 / 20, MAX_STEP_SECONDS, 5])('hits the same bubbles with a %f s frame', (step) => {
+    const popped = (seconds: number, archerY: number, direction: 1 | -1): number[] => {
+      const level = start();
+      for (const bubble of level.bubbles) bubble.direction = direction;
+      level.archerY = archerY;
+      fire(level);
+      while (level.flyingArrows.length > 0) level.update(seconds);
+      return level.bubbles.flatMap(({ status }, index) => (status === 'bouncing' ? [] : [index]));
+    };
+    let total = 0;
+    for (let y = ARCHER_MARGIN; y <= HEIGHT - ARCHER_MARGIN; y += 16) {
+      for (const direction of [1, -1] as const) {
+        const expected = popped(1 / 1000, y, direction);
+        expect(popped(step, y, direction)).toEqual(expected);
+        total += expected.length;
+      }
+    }
+    expect(total).toBeGreaterThan(20);
+  });
+
+  it('never has a bubble bounce within reach of an arrow, which hit detection relies on', () => {
+    expect(ARCHER_MARGIN).toBeGreaterThan(2 * BUBBLE_RADIUS + BUBBLE_SPEED * MAX_STEP_SECONDS);
+  });
+
+  it('sends a free butterfly diagonally up and to the right, and no arrow can hit it', () => {
+    const level = start();
+    keepOnly(level, 0, 14);
+    const butterfly = level.bubbles[0]!;
+    level.bubbles[14]!.y = BUBBLE_RADIUS;
+    butterfly.status = 'freed';
+    butterfly.y = level.archerY;
+    const { x, y } = butterfly;
+    level.flyingArrows.push({ x: x - 100, y });
+    run(level, 0.5);
+    expect(butterfly.x - x).toBeCloseTo(y - butterfly.y);
+    expect(butterfly.x - x).toBeGreaterThanOrEqual(BUTTERFLY_SPEED * 0.5 - 0.001);
+    expect(level.score).toBe(0);
+    expect(level.bubbles[14]!.status).toBe('bouncing');
+  });
+
+  it('is won only once the last butterfly is out of sight, and allows no shot meanwhile', () => {
+    const level = start(HEIGHT, 100);
+    keepOnly(level, 3);
+    const last = level.bubbles[3]!;
+    last.y = level.archerY + BUBBLE_RADIUS;
+    level.arrowsLeft = 8;
+    fire(level);
+    runUntil(level, () => last.status === 'freed');
+    expect(level.load()).toBe(false);
+    runUntil(level, () => level.phase !== 'playing');
+    expect(last.x - BUBBLE_RADIUS >= WORLD_WIDTH || last.y + BUBBLE_RADIUS <= 0).toBe(true);
+    expect(last.status).toBe('gone');
+    expect(level).toMatchObject({ phase: 'won', arrowsLeft: 7, bonus: 70, score: 200 });
+  });
+
+  it('is lost once the last arrow has flown out and a bubble remains', () => {
+    const level = start(HEIGHT, 100);
+    keepOnly(level, 0);
+    level.bubbles[0]!.y = HEIGHT - BUBBLE_RADIUS;
+    level.arrowsLeft = 1;
+    fire(level);
+    level.update(FRAME);
+    expect(level).toMatchObject({ phase: 'playing', arrowsLeft: 0 });
+    runUntil(level, () => level.flyingArrows.length === 0);
+    expect(level).toMatchObject({ phase: 'lost', bonus: 0, score: 100 });
+  });
+
+  it.each([
+    [MAX_WORLD_HEIGHT, MIN_WORLD_HEIGHT],
+    [MIN_WORLD_HEIGHT, MAX_WORLD_HEIGHT],
+  ])('keeps bubbles whole, spread out and reachable when the height goes from %d to %d', (from, to) => {
+    const level = start(from);
+    level.resize(to);
+    // The same places as if the level had started at this height.
+    level.bubbles.forEach(({ y }, index) => expect(y).toBeCloseTo(start(to).bubbles[index]!.y));
+    const reached = level.bubbles.map(() => false);
+    for (let i = 0; i < 40 / FRAME; i += 1) {
+      level.update(FRAME);
+      level.bubbles.forEach(({ y }, index) => {
+        expect(y).toBeGreaterThanOrEqual(BUBBLE_RADIUS);
+        expect(y).toBeLessThanOrEqual(to - BUBBLE_RADIUS);
+        reached[index] ||= y >= ARCHER_MARGIN && y <= to - ARCHER_MARGIN;
+      });
+    }
+    expect(reached.every(Boolean)).toBe(true);
   });
 });
 
