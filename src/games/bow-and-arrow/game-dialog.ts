@@ -80,7 +80,7 @@ export class GameDialog {
   openQuitConfirmation(onConfirm: () => void): void {
     const keepPlaying = (): void => this.close(this.actions.onResume);
     this.show('Quit this game?', keepPlaying, [
-      el('p', '', 'Your score will be lost.'),
+      el('p', '', 'Your points from this level will be lost.'),
       button('baa-button baa-button-main', 'Keep playing', keepPlaying),
       button('baa-button', 'Quit game', () => this.close(onConfirm)),
     ]);

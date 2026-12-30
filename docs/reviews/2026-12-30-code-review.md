@@ -2,6 +2,8 @@
 
 - **Date:** 2026-12-30
 - **Scope:** branch `claude/daily-2026-12-30` (MG-007)
+- **Commit:** `cc1cf11`. Later commits are covered by the
+  [second review](./2026-12-30-code-review-2.md).
 - **Verdict:** ready for human review; no confirmed bugs. This was a review by the
   session that delivered the change, not an independent one.
 

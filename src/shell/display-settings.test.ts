@@ -3,23 +3,24 @@ import { DEFAULT_DISPLAY_SETTINGS, createDisplaySettingsStore, parseDisplaySetti
 
 afterEach(() => vi.restoreAllMocks());
 
-function memoryStorage(): Pick<Storage, 'getItem' | 'setItem'> {
+function memoryStorage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
   const items = new Map<string, string>();
   return {
     getItem: (key) => items.get(key) ?? null,
     setItem: (key, value) => void items.set(key, value),
+    removeItem: (key) => void items.delete(key),
   };
 }
 
 describe('parseDisplaySettings', () => {
-  it.each(['light', 'dark'])('reads the %s theme', (theme) => {
+  it.each(['device', 'light', 'dark'])('reads the %s theme', (theme) => {
     expect(parseDisplaySettings(`{"theme":"${theme}"}`)).toEqual({ theme });
   });
 
   it.each([null, '', 'rubbish', 'null', '3', '"dark"', '[]', '{}', '{"theme":"blue"}', '{"theme":true}'])(
-    'uses the light theme for %j',
+    'follows the device for %j',
     (stored) => {
-      expect(parseDisplaySettings(stored)).toEqual({ theme: 'light' });
+      expect(parseDisplaySettings(stored)).toEqual({ theme: 'device' });
     },
   );
 });
@@ -29,6 +30,15 @@ describe('createDisplaySettingsStore', () => {
     const storage = memoryStorage();
     createDisplaySettingsStore(() => storage).set({ theme: 'dark' });
     expect(createDisplaySettingsStore(() => storage).get()).toEqual({ theme: 'dark' });
+  });
+
+  it('goes back to the default once cleared', () => {
+    const storage = memoryStorage();
+    const store = createDisplaySettingsStore(() => storage);
+    store.set({ theme: 'dark' });
+    expect(store.clear()).toBe(true);
+    expect(store.get()).toEqual(DEFAULT_DISPLAY_SETTINGS);
+    expect(createDisplaySettingsStore(() => storage).get()).toEqual(DEFAULT_DISPLAY_SETTINGS);
   });
 
   it('keeps settings in memory when storage is blocked', () => {

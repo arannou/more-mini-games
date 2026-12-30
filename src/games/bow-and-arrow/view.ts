@@ -15,14 +15,15 @@ export interface GameView {
     readonly loadButton: HTMLButtonElement;
     readonly shootButton: HTMLButtonElement;
   };
-  /** Shows the level, score, arrows and bow state. */
-  update(level: LevelView): void;
+  /** Shows the level, score, high score, arrows and bow state. */
+  update(level: LevelView, best: number): void;
 }
 
 export function createView(useTouch: boolean): GameView {
   const levelNumber = el('span');
   const levelName = el('span', 'baa-level-name');
   const score = el('strong', '', '0');
+  const bestScore = el('strong', '', '0');
   const arrowCount = el('strong');
   const arrowMarks = Array.from({ length: ARROW_COUNT }, () => el('i'));
   const marks = el('span', 'baa-arrow-marks', ...arrowMarks);
@@ -39,6 +40,7 @@ export function createView(useTouch: boolean): GameView {
       'baa-bar',
       el('span', 'baa-level', levelNumber, levelName),
       el('span', '', 'Score ', score),
+      el('span', '', 'Best ', bestScore),
       el('span', 'baa-arrows', 'Arrows ', arrowCount, marks),
       menuButton,
     ),
@@ -62,6 +64,7 @@ export function createView(useTouch: boolean): GameView {
 
   let shownLevel = 0;
   let shownScore = -1;
+  let shownBest = -1;
   let shownArrows = -1;
   let shownBow = '';
 
@@ -71,7 +74,7 @@ export function createView(useTouch: boolean): GameView {
     field,
     stage,
     ...(touch && { touch }),
-    update(level) {
+    update(level, best) {
       if (level.number !== shownLevel) {
         shownLevel = level.number;
         levelNumber.textContent = `Level ${level.number}`;
@@ -80,6 +83,10 @@ export function createView(useTouch: boolean): GameView {
       if (level.score !== shownScore) {
         shownScore = level.score;
         score.textContent = String(level.score);
+      }
+      if (best !== shownBest) {
+        shownBest = best;
+        bestScore.textContent = String(best);
       }
       if (level.arrowsLeft !== shownArrows) {
         shownArrows = level.arrowsLeft;

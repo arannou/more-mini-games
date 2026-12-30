@@ -7,4 +7,4 @@ answer otherwise.
    choice: light, so nothing changes for anyone. The alternative is to follow the
    light or dark setting of the device.
 
-   Answer:
+   Answer: Follow the device.

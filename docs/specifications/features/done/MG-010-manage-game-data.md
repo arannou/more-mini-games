@@ -1,6 +1,6 @@
 # MG-010 — Manage game data
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -18,9 +18,9 @@ Source: [Product overview](../../../functional/product.md)
 
 ## Acceptance criteria
 
-- [ ] Given the player opens data settings, then the available data-storage
+- [x] Given the player opens data settings, then the available data-storage
   information and controls are shown.
-- [ ] Given the player changes an available data setting, then the app applies
+- [x] Given the player changes an available data setting, then the app applies
   the selected behavior and confirms the result.
 
 ## Constraints
@@ -34,8 +34,10 @@ Source: [Product overview](../../../functional/product.md)
 
 - Cloud synchronization or account migration.
 
-## Open questions
+## Answered questions
 
 - Does this setting control local storage, account data, save deletion, or
-  another behavior?
-- Which data can the player view, export, or delete?
+  another behavior? Settings and high scores are stored on the device, and the
+  player can delete them ([decisions of 2026-12-30](../../../decisions/2026-12-30-remaining-questions.md), question 3).
+- Which data can the player view, export, or delete? One button deletes all of it.
+  The high scores are shown on each game's page. There is no export.

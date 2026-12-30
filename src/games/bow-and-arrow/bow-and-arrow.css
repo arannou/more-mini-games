@@ -229,6 +229,12 @@
 }
 
 @container baa (max-width: 23rem) {
+  .baa-bar {
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
   .baa-level {
     display: none;
   }

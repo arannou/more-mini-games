@@ -1,6 +1,7 @@
 import { el } from '../dom';
 import type { GameDefinition, GameHandle, SoundSettings } from '../games/types';
 import { applyDisplaySettings, createDisplaySettingsStore, type DisplaySettings } from './display-settings';
+import { createHighScoreStore } from './high-scores';
 import { ROUTE_DEPTH, resolveRoute, type Route } from './route';
 import { collectionScreen, detailScreen, loadingScreen, settingsScreen, type Screen } from './screens';
 import { createSoundSettingsStore } from './sound-settings';
@@ -15,6 +16,7 @@ const APP_TITLE = 'More mini games';
 export function startShell(root: HTMLElement, games: readonly GameDefinition[]): void {
   const soundSettings = createSoundSettingsStore();
   const displaySettings = createDisplaySettingsStore();
+  const highScores = createHighScoreStore();
   applyDisplaySettings(displaySettings.get());
   /** Identifies the latest launch, so that a cancelled one cannot start a game later. */
   let currentLaunch = 0;
@@ -43,7 +45,7 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
     show(collectionScreen(games, actions, lastOpened), APP_TITLE, focus);
   }
 
-  function showSettings(): void {
+  function showSettings(deletion?: 'done' | 'failed'): void {
     const actions = {
       onBack: () => leaveTo('collection'),
       onSoundChange: (sound: SoundSettings) => soundSettings.set(sound),
@@ -52,8 +54,13 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
         displaySettings.set(display);
         applyDisplaySettings(display);
       },
+      onDeleteData: () => {
+        const deleted = [soundSettings, displaySettings, highScores].map((store) => store.clear());
+        applyDisplaySettings(displaySettings.get());
+        showSettings(deleted.every(Boolean) ? 'done' : 'failed');
+      },
     };
-    show(settingsScreen(soundSettings.get(), displaySettings.get(), actions), `Settings – ${APP_TITLE}`);
+    show(settingsScreen(soundSettings.get(), displaySettings.get(), actions, deletion), `Settings – ${APP_TITLE}`);
   }
 
   function showDetail(game: GameDefinition): void {
@@ -61,7 +68,7 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
       onBack: () => leaveTo('collection'),
       onPlay: () => open({ screen: 'game', gameId: game.id }),
     };
-    show(detailScreen(game, actions, launchError), `${game.title} – ${APP_TITLE}`);
+    show(detailScreen(game, highScores.get(game.id), actions, launchError), `${game.title} – ${APP_TITLE}`);
     launchError = undefined;
   }
 
@@ -114,7 +121,12 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
 
       const container = el('div', 'game-container');
       root.replaceChildren(container);
-      running = launch({ container, onQuit: () => leaveTo('collection'), sound: soundSettings.get() });
+      running = launch({
+        container,
+        onQuit: () => leaveTo('collection'),
+        sound: soundSettings.get(),
+        scores: highScores.forGame(game.id),
+      });
     } catch (error) {
       if (thisLaunch !== currentLaunch) return;
       console.error(`Could not start ${game.id}`, error);
@@ -139,6 +151,11 @@ export function startShell(root: HTMLElement, games: readonly GameDefinition[]):
       running.requestQuit(() => leaveTo('detail'));
     }
   });
+
+  // The styles follow the device by themselves, but the colour of the browser's bars does not.
+  window
+    .matchMedia('(prefers-color-scheme: dark)')
+    .addEventListener('change', () => applyDisplaySettings(displaySettings.get()));
 
   // After a reload, a game does not start again by itself: return to its detail page.
   const initial = resolveRoute(history.state, games);

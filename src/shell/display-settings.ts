@@ -1,11 +1,13 @@
-export type Theme = 'light' | 'dark';
+/** `device` follows the light or dark setting of the device. */
+export const THEMES = ['device', 'light', 'dark'] as const;
+export type Theme = (typeof THEMES)[number];
 
 /** What the player chose for the look of the collection. Games keep their own look. */
 export interface DisplaySettings {
   readonly theme: Theme;
 }
 
-export const DEFAULT_DISPLAY_SETTINGS: DisplaySettings = { theme: 'light' };
+export const DEFAULT_DISPLAY_SETTINGS: DisplaySettings = { theme: 'device' };
 
 const STORAGE_KEY = 'more-mini-games.display';
 
@@ -13,11 +15,13 @@ export interface DisplaySettingsStore {
   get(): DisplaySettings;
   /** Applies until the page closes, and later too if the device can store it. */
   set(settings: DisplaySettings): void;
+  /** Goes back to the default. Returns false if the device could not delete the stored settings. */
+  clear(): boolean;
 }
 
 /** @param getStorage May throw, as reading `window.localStorage` does when the browser blocks it. */
 export function createDisplaySettingsStore(
-  getStorage: () => Pick<Storage, 'getItem' | 'setItem'> = () => window.localStorage,
+  getStorage: () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> = () => window.localStorage,
 ): DisplaySettingsStore {
   let settings = DEFAULT_DISPLAY_SETTINGS;
   try {
@@ -35,6 +39,16 @@ export function createDisplaySettingsStore(
         console.warn('Could not save the display settings', error);
       }
     },
+    clear: () => {
+      settings = DEFAULT_DISPLAY_SETTINGS;
+      try {
+        getStorage().removeItem(STORAGE_KEY);
+        return true;
+      } catch (error) {
+        console.warn('Could not delete the display settings', error);
+        return false;
+      }
+    },
   };
 }
 
@@ -48,15 +62,13 @@ export function parseDisplaySettings(stored: string | null): DisplaySettings {
   }
   if (typeof value !== 'object' || value === null) return DEFAULT_DISPLAY_SETTINGS;
   const theme = 'theme' in value ? value.theme : undefined;
-  return { theme: theme === 'light' || theme === 'dark' ? theme : DEFAULT_DISPLAY_SETTINGS.theme };
+  return { theme: THEMES.find((known) => known === theme) ?? DEFAULT_DISPLAY_SETTINGS.theme };
 }
 
 /** Shows the page in these settings. The colours themselves are in shell.css. */
 export function applyDisplaySettings({ theme }: DisplaySettings): void {
-  const page = document.documentElement;
-  page.dataset.theme = theme;
+  document.documentElement.dataset.theme = theme;
   // The browser's own bars take the colour of the page.
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', getComputedStyle(page).getPropertyValue('--page').trim());
+  const color = getComputedStyle(document.body).backgroundColor;
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', color);
 }

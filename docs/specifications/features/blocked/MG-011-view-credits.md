@@ -1,6 +1,6 @@
 # MG-011 — View credits
 
-**Status:** Backlog
+**Status:** Blocked
 **Priority:** TBD
 
 ## User story
@@ -29,6 +29,11 @@ Source: [Product overview](../../../functional/product.md)
 ## Out of scope
 
 - Adding unverified names, assets, or license claims.
+
+## Blocker
+
+Not ready, by decision of the owner ([decisions of 2026-12-30](../../../decisions/2026-12-30-remaining-questions.md), question 4).
+To continue, the owner must provide the names to credit.
 
 ## Open questions
 

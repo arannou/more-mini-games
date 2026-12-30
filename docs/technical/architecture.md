@@ -5,7 +5,7 @@
 The web app is built with Vite and strict TypeScript, tested with Vitest
 and checked with ESLint.
 There is no Capacitor project yet, so the native platform adapters below are
-still an intention. The only saved data is the sound and display settings.
+still an intention. The only saved data is the settings and the high scores.
 
 | Path                       | Responsibility                                            |
 | -------------------------- | --------------------------------------------------------- |
@@ -17,8 +17,8 @@ still an intention. The only saved data is the sound and display settings.
 
 - The registry holds descriptions only. A game's code and Phaser are fetched
   with a dynamic import when the player chooses Play.
-- `launch()` receives a container, an `onQuit` callback and the sound settings,
-  and returns a handle with `destroy()` and `requestQuit()`. The game asks to quit; the shell
+- `launch()` receives a container, an `onQuit` callback, the sound settings and the
+  high scores, and returns a handle with `destroy()` and `requestQuit()`. The game asks to quit; the shell
   destroys it and shows the collection.
 - Each shell screen has its own browser history entry, described by
   `src/shell/route.ts`, and the URL never changes. When Back is used during a
@@ -39,8 +39,14 @@ still an intention. The only saved data is the sound and display settings.
   validates what it reads. If storage is blocked, they last until the page closes.
   Games never read storage themselves.
 - `src/shell/display-settings.ts` does the same for the light or dark theme, and
-  applies it as `data-theme` on `<html>`. The colours are properties in `shell.css`:
-  use them for anything new in the shell. The theme does not affect games.
+  applies it as `data-theme` on `<html>`. By default the styles follow the device.
+  The colours are properties in `shell.css`, written with `light-dark()`: use them
+  for anything new in the shell. The build adds a fallback for older browsers. The theme does not affect games.
+- `src/shell/high-scores.ts` keeps the five highest scores of each game in
+  `localStorage`. A game receives `scores` from the shell and reports its score at the
+  end of each level; one played game counts once, with its highest score.
+- Everything saved on the device must have a `clear()` that `shell.ts` calls when the
+  player deletes their data.
 - `src/audio/sound-output.ts` owns an `AudioContext`: one per running game, created
   only when sound is on and closed when the game is destroyed. It resumes on user
   gestures, is suspended while the page is hidden, and limits the level so that

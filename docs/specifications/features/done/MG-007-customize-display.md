@@ -37,8 +37,5 @@ Source: [Product overview](../../../functional/product.md)
   contrast)? main screen light or dark theme
 - Should these preferences persist between app launches and devices? between app
   launches, but not across devices
-
-## Open questions
-
-- Which theme applies before the player has chosen one? Light for now; see the
-  [decisions of 2026-12-30](../../../decisions/2026-12-30-display-theme.md).
+- Which theme applies before the player has chosen one? The one the device uses
+  ([decisions of 2026-12-30](../../../decisions/2026-12-30-display-theme.md)).
