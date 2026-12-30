@@ -1,6 +1,6 @@
 # MG-015 — Check every change automatically
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -16,12 +16,12 @@ starts them by hand. The repository is on GitHub and has no workflow yet.
 
 ## Acceptance criteria
 
-- [ ] Given a pull request is opened or updated, then lint, type check and unit
+- [x] Given a pull request is opened or updated, then lint, type check and unit
   tests run on it.
-- [ ] Given a commit is pushed to `main`, then the same checks run on it.
-- [ ] Given any check fails, then the run is reported as failed on the pull request
+- [x] Given a commit is pushed to `main`, then the same checks run on it.
+- [x] Given any check fails, then the run is reported as failed on the pull request
   or commit, and shows which check failed.
-- [ ] Given a newer commit is pushed to a pull request, then the outdated run is
+- [x] Given a newer commit is pushed to a pull request, then the outdated run is
   cancelled.
 
 ## Constraints
