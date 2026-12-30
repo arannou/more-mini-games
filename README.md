@@ -6,8 +6,9 @@ packaged for iOS and Android with Capacitor.
 ## Current state
 
 The web app runs in the browser, with one playable game: levels 1 and 2 of
-Bow and arrow, played with a mouse or on a touch screen. Scores are not saved. No
-Capacitor platform is configured yet, so there is no iOS or Android build.
+Bow and arrow, played with a mouse, a keyboard or a touch screen. Scores are not
+saved. No Capacitor platform is configured yet, so there is no iOS or Android
+build.
 
 ## Project guidance
 
