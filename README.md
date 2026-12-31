@@ -48,6 +48,9 @@ npm run dev
 
 GitHub runs the lint, type check and unit tests on every pull request and every
 push to `main` ([workflow](./.github/workflows/checks.yml)).
+When they pass, it builds the web app. The result can be downloaded for 30 days from
+the run's page, as `web`. To try it, unzip it into `dist` and run `npx vite preview`:
+opening `index.html` directly does not work.
 
 To add a game, describe it with a `GameDefinition` and list it in
 `src/games/registry.ts`. See the
