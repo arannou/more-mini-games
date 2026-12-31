@@ -1,6 +1,6 @@
 # MG-017 — Study deployment options
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -17,18 +17,18 @@ question 9), so its hosting is one of the candidates.
 
 ## Acceptance criteria
 
-- [ ] Given the study is finished, then a dated report is in
+- [x] Given the study is finished, then a dated report is in
   `docs/technical/studies/` and follows that folder's rules.
-- [ ] The report covers the web, including its use in a desktop browser, Android and
+- [x] The report covers the web, including its use in a desktop browser, Android and
   iOS.
-- [ ] For the web, it compares at least GitHub Pages, Firebase Hosting, Cloudflare
+- [x] For the web, it compares at least GitHub Pages, Firebase Hosting, Cloudflare
   Pages and Netlify.
-- [ ] For each option, it gives the one-off and recurring costs, the limits of the
+- [x] For each option, it gives the one-off and recurring costs, the limits of the
   free tier, how it deploys from GitHub, and how to go back to an earlier
   version. Prices and limits have a source and the date they were checked.
-- [ ] It recommends one option per target, with the total yearly cost, and lists the
+- [x] It recommends one option per target, with the total yearly cost, and lists the
   accounts and secrets needed.
-- [ ] The choices left to the owner are written as questions in `docs/decisions/`.
+- [x] The choices left to the owner are written as questions in `docs/decisions/`.
 
 ## Constraints
 
