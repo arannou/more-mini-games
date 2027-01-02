@@ -69,7 +69,8 @@ and 11
 - Craters (MG-022) and wind (MG-023).
 - Counting the matches won (MG-028).
 - Other weapons (MG-024 and MG-025).
-- Keyboard controls (MG-026) and sounds (MG-027).
+- Keyboard controls: the owner chose mouse and touch only.
+- Sounds (MG-027).
 - Playing against the computer (MG-029) or online.
 
 ## Open questions

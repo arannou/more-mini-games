@@ -1,6 +1,6 @@
 # MG-029 — Play Bang! Bang! against the computer
 
-**Status:** Blocked
+**Status:** Backlog
 **Priority:** TBD
 
 ## User story
@@ -11,11 +11,11 @@ so that I can enjoy Bang! Bang! without a second player.
 
 ## Context
 
-The original can be played by one person against the computer. The owner's answer about
-it can be read two ways.
+The original can be played by one person against the computer. The owner wants the same
+choice in the remake: alone against the computer, or two players on the same device.
 
 Sources: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md) and
-[decisions of 2027-01-02](../../../decisions/2027-01-02-bang-bang.md), question 1
+[follow-up decisions](../../../decisions/2027-01-02-bang-bang-follow-up.md), question 1
 
 ## Acceptance criteria
 
@@ -25,7 +25,9 @@ Sources: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md) and
   and fires by itself, and the player cannot use the fire control.
 - [ ] Given the computer fires, then its shell follows the same rules for gravity, wind
   and terrain as the player's.
-- [ ] Given the computer is playing, then it does not hit its target on every shot.
+- [ ] Given the computer misses, then its next shots tend to land closer to the target.
+- [ ] Given several matches are played, then the computer does not always hit with its
+  first shot.
 - [ ] Given a match or a series ends, then the result says whether the player or the
   computer won.
 
@@ -39,7 +41,6 @@ Sources: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md) and
 
 ## Open questions
 
-- Blocked: [Follow-up decisions](../../../decisions/2027-01-02-bang-bang-follow-up.md),
-  question 1, must confirm that this story is wanted, and question 2 must say how strong
-  the computer is.
+- [Follow-up decisions](../../../decisions/2027-01-02-bang-bang-follow-up.md), question 2,
+  has a current choice for the computer's strength that applies until it is answered.
 - Depends on MG-021. The result of a series also depends on MG-028.

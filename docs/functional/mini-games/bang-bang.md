@@ -20,7 +20,8 @@ this with fixed cannons, a single hit to win, and one type of shell.
 ## Concept
 
 Bang! Bang! is a turn-based artillery game. Two fixed cannons, Red and Green, face each
-other across hilly, destructible terrain. Each player sets up a shot to hit the other
+other across hilly, destructible terrain. One person plays against the computer, or two
+people play on the same device. Each player sets up a shot to hit the other
 cannon, allowing for the relief and the wind.
 
 The game rewards precision, anticipation and a feel for how the shell flies.
@@ -122,6 +123,8 @@ Whether the remake offers these options is an
 
 - As in Bow and arrow, the look is modern instead of the classic Windows style.
 - The game is playable on a smartphone, in landscape, as Bow and arrow is.
+- In a web browser, the game is played with the mouse. Unlike Bow and arrow, it cannot be
+  played with a keyboard.
 
 ## Stories
 
@@ -135,11 +138,9 @@ Whether the remake offers these options is an
   a shell (postponed).
 - [MG-025](../../specifications/features/blocked/MG-025-use-a-bang-bang-special-weapon.md):
   use a special weapon (postponed).
-- [MG-026](../../specifications/features/backlog/MG-026-play-bang-bang-with-a-keyboard.md):
-  play with a keyboard.
 - [MG-027](../../specifications/features/backlog/MG-027-hear-bang-bang-sound-effects.md):
   hear sound effects.
 - [MG-028](../../specifications/features/backlog/MG-028-win-a-bang-bang-series.md): win a
   series of matches.
-- [MG-029](../../specifications/features/blocked/MG-029-play-bang-bang-against-the-computer.md):
-  play against the computer (waiting for confirmation).
+- [MG-029](../../specifications/features/backlog/MG-029-play-bang-bang-against-the-computer.md):
+  play alone against the computer.

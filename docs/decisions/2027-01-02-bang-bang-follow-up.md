@@ -8,10 +8,11 @@ current choice is given, it stays until you answer otherwise.
    a player to be able to play alone against the computer?
    Suggestion: yes, after the two-player version. MG-029 waits for this answer.
 
-   Answer:
+   Answer: Yes. One person can play alone against the machine, or two people on the same
+   device.
 
-2. MG-029: if so, how strong should the computer be?
-   Suggestion: a single level that misses at first and gets closer with each shot.
+2. MG-029: how strong should the computer be?
+   Current choice: a single level that misses at first and gets closer with each shot.
 
    Answer:
 
@@ -30,3 +31,8 @@ current choice is given, it stays until you answer otherwise.
    Current choice: yes, during a match, so that the player can correct their last shot.
 
    Answer:
+
+6. Should Bang! Bang! be playable with a keyboard, as Bow and arrow is?
+
+   Answer: No. It is played with the mouse in a web browser. MG-026, which covered the
+   keyboard, was removed.
