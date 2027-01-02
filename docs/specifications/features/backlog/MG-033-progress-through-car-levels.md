@@ -11,24 +11,24 @@ so that the game stays challenging as I improve.
 
 ## Context
 
-The game has 14 levels. They bring more stations, more trains and a faster pace, and allow
-fewer mistakes at the end. This story covers levels 1 to 13 with one-color trains.
+The game has 14 levels. They bring more garages, more cars and a faster pace, and allow
+fewer mistakes at the end. This story covers levels 1 to 13 with one-color cars.
 
 Sources: [Train of Thought design](../../../functional/mini-games/train-of-thought.md) and
-[open decisions](../../../decisions/2027-01-02-train-of-thought.md)
+[decisions](../../../decisions/2027-01-02-train-of-thought.md)
 
 ## Acceptance criteria
 
 - [ ] Given a player has never played, when they start the game, then they play level 1.
-- [ ] Given a level from 1 to 13, then its round has the numbers of stations and trains given in
+- [ ] Given a level from 1 to 13, then its round has the numbers of garages and cars given in
   the levels table of the design.
-- [ ] Given two levels, then the trains of the higher one start at a faster pace.
-- [ ] Given a round at level N, when a train reaches its station, then the score goes up by
+- [ ] Given two levels, then the cars of the higher one start at a faster pace.
+- [ ] Given a round at level N, when a car reaches its garage, then the score goes up by
   100 × N points.
 - [ ] Given a round starts, then the number of mistakes allowed is visible: 3 up to level 10,
   2 at levels 11 and 12, and 1 at level 13.
 - [ ] Given the mistakes go beyond the number allowed, then the round continues to its last
-  train, and the player can see that the next level will not be unlocked.
+  car, and the player can see that the next level will not be unlocked.
 - [ ] Given a round ends within the mistakes allowed, then the result says so, the next level is
   unlocked and the player can start it.
 - [ ] Given a round ends with too many mistakes, then the result says so and the player can
@@ -43,18 +43,16 @@ Sources: [Train of Thought design](../../../functional/mini-games/train-of-thoug
 
 ## Constraints
 
-- Every switch stays easy to tap at the highest level, on the smallest supported
+- Every junction stays easy to tap at the highest level, on the smallest supported
   smartphone.
 - The levels are described as data, so that they can be adjusted after play tests.
 
 ## Out of scope
 
 - Level 14 and its sublevels (MG-036).
-- Two-color trains (MG-034).
+- Two-color cars (MG-034).
 - Keeping progress from one device to another.
 
 ## Open questions
 
-- [Decisions](../../../decisions/2027-01-02-train-of-thought.md), questions 1 to 4. The criteria follow the
-  suggestions and change if the answers do.
-- Depends on MG-032.
+- None. Depends on MG-032.
