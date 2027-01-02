@@ -22,7 +22,7 @@ Each game are independant and can be developped and enhanced in parallel. More c
 - Bow and arrow
 - Where is your country
 - [Bang! Bang!](./mini-games/bang-bang.md)
-- train of thought 
+- [Train of Thought](./mini-games/train-of-thought.md)
 - trouble brewing
 
 Each are or will be described in a dedicated file, under [Mini games sub-older](./mini-games)
