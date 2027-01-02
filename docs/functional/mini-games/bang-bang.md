@@ -56,6 +56,10 @@ cannon becomes a burning heap of rubble with a tattered flag:
 | Angle    | Sets the vertical direction of the shot                |
 | Velocity | Sets the starting speed of the shell, and so its range |
 
+In the remake, the angle goes from 0° (flat) to 90° (straight up), always towards the
+opponent, and the velocity from 50 to 300. A match starts at 45° and 100, which falls
+short.
+
 The PDF calls velocity "power". The fire control of the original is the model for the
 remake:
 
@@ -128,7 +132,7 @@ Whether the remake offers these options is an
 
 ## Stories
 
-- [MG-021](../../specifications/features/backlog/MG-021-play-a-bang-bang-duel.md): play a
+- [MG-021](../../specifications/features/done/MG-021-play-a-bang-bang-duel.md): play a
   two-player duel.
 - [MG-022](../../specifications/features/backlog/MG-022-destroy-the-bang-bang-terrain.md):
   destroy the terrain.

@@ -14,6 +14,7 @@ still an intention. The only saved data is the settings and the high scores.
 | `src/games/types.ts`       | Contract between the shell and a game                     |
 | `src/games/registry.ts`    | Games listed in the collection                            |
 | `src/games/bow-and-arrow/` | One game: definition, rules, Phaser scene, HTML interface |
+| `src/games/bang-bang/`     | Another game, organised the same way                      |
 
 - The registry holds descriptions only. A game's code and Phaser are fetched
   with a dynamic import when the player chooses Play.
@@ -33,7 +34,12 @@ still an intention. The only saved data is the settings and the high scores.
   draws the level state. The status bar, menu and touch buttons are HTML, and
   `controls.ts` turns mouse and touch events into actions on the level.
   `keyboard.ts` does the same for keys, and is tested without a browser.
-- The play area is always 960 units wide. Its height follows the shape of the
+- In Bang! Bang!, `rules.ts` holds one match and measures heights upwards from the
+  bottom of the ground, so it does not depend on the screen. Flights are computed in
+  equal steps, so a shot ends at the same place at any frame rate. The fire control is
+  HTML, below the canvas. The view is 960 units wide and 300 to 720 high.
+- A game without points sets `hasHighScores: false`, and its page shows no scores.
+- In Bow and arrow, the play area is always 960 units wide. Its height follows the shape of the
   screen, between 340 and 1200 units.
 - `src/shell/sound-settings.ts` keeps the sound settings in `localStorage` and
   validates what it reads. If storage is blocked, they last until the page closes.
