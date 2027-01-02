@@ -11,13 +11,15 @@ request #8), so it is not repeated here.
 1. Which service should host the web version?
    Suggestion: Cloudflare, on its free plan.
 
-   Answer:
+   Answer: Firebase, with its free default address (2027-01-02). The owner will look at the
+   host and the address again when ads from a provider are added (MG-030).
 
 2. Should the web version be published by itself after each change to `main`, or only
    when you ask for it?
    Suggestion: after each change to `main`, because going back is quick.
 
-   Answer:
+   Answer: After each change merged into `main` (2027-01-02), with a test address for each
+   pull request.
 
 3. In which order should the versions be published?
    Suggestion: web first, then Android ($25 once), then iOS ($99 a year).

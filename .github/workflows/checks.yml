@@ -60,3 +60,44 @@ jobs:
           path: dist
           if-no-files-found: error
           retention-days: 30
+
+  deploy-web:
+    name: Publish web
+    needs: build-web
+    # Skipped until the Firebase project is set up, and for forks, which cannot read the key.
+    if: >-
+      vars.FIREBASE_PROJECT_ID != '' &&
+      (github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # To post the test address on the pull request.
+      checks: write
+      pull-requests: write
+    concurrency:
+      # One deployment at a time for the live site, and for each pull request.
+      group: deploy-web-${{ github.event.pull_request.number || 'live' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: web
+          path: dist
+      # Pinned to exact versions, because this step receives the Firebase key.
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          # `live` is the public site. Left empty, each pull request gets its own test address.
+          channelId: ${{ github.event_name == 'push' && 'live' || '' }}
+          expires: 7d
+          firebaseToolsVersion: 16.0.1

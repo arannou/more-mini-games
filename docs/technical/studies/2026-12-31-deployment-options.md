@@ -2,6 +2,10 @@
 
 **Date:** 2026-12-31. **Related story:** [MG-017](../../specifications/features/done/MG-017-study-deployment-options.md).
 
+> **Update of 2027-01-02:** the owner chose **Firebase Hosting** for the web version, with its
+> free default address. See the [decisions](../../decisions/2026-12-31-deployment.md) and
+> [how publishing works](../web-publishing.md). The comparison below is unchanged.
+
 ## Conclusion
 
 | Target | Recommendation | Cost |

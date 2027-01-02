@@ -60,6 +60,11 @@ still an intention. The only saved data is the settings and the high scores.
   such as Safari on iPhone cannot lock the orientation. `launch.ts` measures
   finger movement along the turned axis.
 
+## Publishing
+
+The web build is published on Firebase Hosting by GitHub Actions. See
+[Publishing the web version](./web-publishing.md).
+
 ## Runtime layers
 
 ```text
