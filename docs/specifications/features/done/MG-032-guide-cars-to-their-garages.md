@@ -1,6 +1,6 @@
 # MG-032 — Guide cars to their garages
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -20,38 +20,38 @@ Sources: [Right Garage design](../../../functional/mini-games/right-garage.md) a
 
 ## Acceptance criteria
 
-- [ ] Given the game collection is open, then Right Garage has an icon and a detail page
+- [x] Given the game collection is open, then Right Garage has an icon and a detail page
   with its title, an in-game picture, a synopsis, its controls, its high scores and a Play
   action.
-- [ ] Given a round starts, then a network is shown with an entrance, junctions and 3 garages
+- [x] Given a round starts, then a network is shown with an entrance, junctions and 3 garages
   of different colors, and each junction shows its current direction.
-- [ ] Given any garage, then a route of roads and junctions leads to it from the entrance.
-- [ ] Given several rounds are started, then their networks are not all the same.
-- [ ] Given a round is being played, then cars enter one after the other, each with the color
+- [x] Given any garage, then a route of roads and junctions leads to it from the entrance.
+- [x] Given several rounds are started, then their networks are not all the same.
+- [x] Given a round is being played, then cars enter one after the other, each with the color
   of one of the garages, and move without any action from the player.
-- [ ] Given a car is still on the network, then another car can enter.
-- [ ] Given a junction, when the player clicks or taps it, then it points to its other direction
+- [x] Given a car is still on the network, then another car can enter.
+- [x] Given a junction, when the player clicks or taps it, then it points to its other direction
   and stays there until the next click or tap.
-- [ ] Given a car reaches a junction, then it follows the direction set at that moment.
-- [ ] Given a car has already passed or is passing through a junction, when the player changes
+- [x] Given a car reaches a junction, then it follows the direction set at that moment.
+- [x] Given a car has already passed or is passing through a junction, when the player changes
   it, then the path of that car does not change.
-- [ ] Given a car arrives at the garage of its color, then the arrival is shown as correct
+- [x] Given a car arrives at the garage of its color, then the arrival is shown as correct
   and the score goes up by 100 points.
-- [ ] Given a car arrives at another garage, then the arrival is shown as a mistake, the
+- [x] Given a car arrives at another garage, then the arrival is shown as a mistake, the
   number of mistakes goes up by one and the score does not change.
-- [ ] Given a round is being played, then the level, the score, the mistakes and the number of
+- [x] Given a round is being played, then the level, the score, the mistakes and the number of
   cars remaining are visible.
-- [ ] Given the 15 cars of the round have all arrived, then the round ends and shows the
+- [x] Given the 15 cars of the round have all arrived, then the round ends and shows the
   score, the cars brought to the right garage and the mistakes, with a "Play again"
   button.
-- [ ] Given a round has ended with points, then its score is recorded for the high scores of the
+- [x] Given a round has ended with points, then its score is recorded for the high scores of the
   game.
-- [ ] Given a game is being played, then an in-game menu stops the cars and lets the player
+- [x] Given a game is being played, then an in-game menu stops the cars and lets the player
   resume, or quit with a confirmation.
-- [ ] Given the app is hidden during a round, then the cars stop until the player resumes.
-- [ ] Given the game is played on a smartphone, then it is shown in landscape and every action
+- [x] Given the app is hidden during a round, then the cars stop until the player resumes.
+- [x] Given the game is played on a smartphone, then it is shown in landscape and every action
   can be done by touch.
-- [ ] Given the game is played on a computer, then every action can be done with a mouse.
+- [x] Given the game is played on a computer, then every action can be done with a mouse.
 
 ## Constraints
 

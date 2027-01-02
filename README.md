@@ -5,8 +5,9 @@ packaged for iOS and Android with Capacitor.
 
 ## Current state
 
-The web app runs in the browser, with one playable game: levels 1 to 3 of
-Bow and arrow, played with a mouse, a keyboard or a touch screen. It has sound
+The web app runs in the browser, with two playable games: levels 1 to 3 of
+Bow and arrow, played with a mouse, a keyboard or a touch screen, and level 1 of
+Right Garage, played with a mouse or a touch screen. Bow and arrow has sound
 effects, and the settings let the player mute them, change the volume, or choose a
 light or dark theme for the collection. These settings and the five highest scores
 are kept on the device, and the player can delete them. No Capacitor platform is

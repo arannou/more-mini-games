@@ -129,7 +129,7 @@ wrong one. A short jingle plays when a level is completed.
 
 ## Stories
 
-- [MG-032](../../specifications/features/backlog/MG-032-guide-cars-to-their-garages.md):
+- [MG-032](../../specifications/features/done/MG-032-guide-cars-to-their-garages.md):
   guide cars to their garages.
 - [MG-033](../../specifications/features/backlog/MG-033-progress-through-car-levels.md):
   progress through the levels.

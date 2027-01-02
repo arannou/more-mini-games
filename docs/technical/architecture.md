@@ -14,6 +14,7 @@ still an intention. The only saved data is the settings and the high scores.
 | `src/games/types.ts`       | Contract between the shell and a game                     |
 | `src/games/registry.ts`    | Games listed in the collection                            |
 | `src/games/bow-and-arrow/` | One game: definition, rules, Phaser scene, HTML interface |
+| `src/games/right-garage/`  | Another game, with the same parts                         |
 
 - The registry holds descriptions only. A game's code and Phaser are fetched
   with a dynamic import when the player chooses Play.
@@ -35,6 +36,12 @@ still an intention. The only saved data is the settings and the high scores.
   `keyboard.ts` does the same for keys, and is tested without a browser.
 - The play area is always 960 units wide. Its height follows the shape of the
   screen, between 340 and 1200 units.
+- In Right Garage, `network.ts` generates the roads as a tree on a grid of 8 × 4 square
+  tiles, and tells where a car is on a tile. `rules.ts` runs a round on it. A car's
+  direction is chosen when it enters a junction's tile, so a later tap cannot change it.
+  Cars share one speed and leave at regular times, so they never meet.
+- The world of Right Garage has a fixed size. `viewport.ts` centres it on the screen, and
+  finds the point of the world under a tap. The scene fills the space around it with trees.
 - `src/shell/sound-settings.ts` keeps the sound settings in `localStorage` and
   validates what it reads. If storage is blocked, they last until the page closes.
   Games never read storage themselves.
