@@ -4,107 +4,124 @@ This is a remake of the old game described below.
 
 ## Sources
 
-- The owner's game description (PDF, in French), received on 2027-01-02. It is the
-  reference for the remake, and every section below follows it unless it says otherwise.
-- [Bang! Bang! on Classic Reload](https://classicreload.com/bang-bang.html), the page the
-  description refers to.
-- [Bang! Bang! on Classic DOS Games](https://classicdosgames.com/game/Bang!_Bang!.html) and
-  [on MobyGames](https://www.mobygames.com/game/bang-bang), used to check it.
+When they differ, the first source in this list wins.
+
+1. The owner's answers and screenshots of 2027-01-02, in the
+   [decisions](../../decisions/2027-01-02-bang-bang.md).
+2. The owner's game description (PDF, in French), received on 2027-01-02.
+3. [Bang! Bang! on Classic Reload](https://classicreload.com/bang-bang.html), the page the
+   description refers to, and
+   [on Classic DOS Games](https://classicdosgames.com/game/Bang!_Bang!.html) and
+   [MobyGames](https://www.mobygames.com/game/bang-bang), used to check it.
+
+The PDF describes tanks with hit points and several weapons. The owner's answers replace
+this with fixed cannons, a single hit to win, and one type of shell.
 
 ## Concept
 
-Bang! Bang! is a turn-based artillery game. Two tanks face each other on hilly,
-destructible terrain. Each player sets up a shot to reach the other tank, allowing for the
-relief and the wind. The goal is to bring the other tank's hit points down to zero.
+Bang! Bang! is a turn-based artillery game. Two fixed cannons, Red and Green, face each
+other across hilly, destructible terrain. Each player sets up a shot to hit the other
+cannon, allowing for the relief and the wind.
 
-The game rewards precision, anticipation and a feel for how the projectile flies.
+The game rewards precision, anticipation and a feel for how the shell flies.
+
+## Words used
+
+- A **match** ends when a cannon is destroyed.
+- A **series** is several matches. The first player to win three matches wins the series.
 
 ## Gameplay
 
 ### Terrain
 
 The terrain is part of the gameplay, not only scenery. It is an uneven relief of hills and
-valleys, generated for each game. The tanks stand on opposite sides. Explosions can dig
-craters, which changes the possible shots.
+valleys, generated for each match. Explosions dig craters, which changes the possible
+shots. A small piece of ground under each cannon can never be destroyed.
 
-### Tanks
+### Cannons
 
-Each player controls one tank. A tank has a position on the relief, hit points, and a
-barrel that turns independently of its body.
+Each player has one cannon, fixed at one end of the play area. Its barrel turns to set the
+direction of the shot. The cannons are too far apart to be hit by the same shot.
 
-### Shooting
+A direct hit destroys a cannon. There are no hit points. In the original, a destroyed
+cannon becomes a burning heap of rubble with a tattered flag:
 
-| Setting | Effect                                                         |
-| ------- | -------------------------------------------------------------- |
-| Angle   | Sets the vertical direction of the shot                        |
-| Power   | Sets the starting speed of the projectile, and so its range    |
+![Burning rubble and a tattered flag where a cannon stood, with two craters beside it](./bang-bang-images/original-destroyed-cannon.png)
 
-The projectile follows a ballistic curve, bent by gravity and wind.
+### Aiming
+
+| Setting  | Effect                                                 |
+| -------- | ------------------------------------------------------ |
+| Angle    | Sets the vertical direction of the shot                |
+| Velocity | Sets the starting speed of the shell, and so its range |
+
+The PDF calls velocity "power". The fire control of the original is the model for the
+remake:
+
+![Green cannon fire control: angle 45.00 and velocity 168.0, each with plus and minus buttons, a choice of step between 0.1, 1 and 10, and a Fire button](./bang-bang-images/original-fire-control.png)
+
+- The title names the active cannon, and the panel shows its color.
+- Angle and velocity each have a value, a plus button and a minus button.
+- The step, 0.1, 1 or 10, sets how much one press changes the value.
+- A large "Fire!" button shoots.
+
+The shell follows a ballistic curve, bent by gravity and wind.
 
 ### Wind
 
-The wind has a direction, left or right, and a strength. Both can change during the game.
-It pushes the projectile the way it blows, and a strong wind makes a shot harder to
-predict. The player sees the wind before shooting.
+The wind has a direction, left or right, and a strength. It changes for each match and
+stays the same during a match. It pushes the shell the way it blows, and the player sees it
+before shooting.
 
-### Explosions and damage
+### Shell
 
-A projectile explodes when it touches the terrain or a tank. The size and strength of the
-explosion depend on the weapon. An explosion can:
-
-- take hit points from a tank;
-- destroy part of the terrain and leave a crater;
-- change the relief and the lines of fire;
-- expose a tank, or protect it.
-
-### Weapons
-
-| Type           | Behaviour                                          |
-| -------------- | -------------------------------------------------- |
-| Standard shell | Standard damage and explosion                      |
-| Powerful shell | Larger explosion                                   |
-| Light shell    | Smaller explosion, for a more precise hit          |
-| Special weapon | A particular effect, possibly with limited uses    |
-
-The description presents these as functional categories, to be confirmed in the original
-game.
+There is only one type of shell for now. It explodes when it touches the terrain or a
+cannon. Other shells (MG-024) and a special weapon (MG-025) are postponed.
 
 ## Course of a game
 
-1. **Setup**: the terrain is generated, the tanks are placed and their hit points are set.
-2. **Aiming**: the player checks the wind, may choose a weapon, then sets angle and power.
-3. **Shot**: the projectile is launched and follows its curve.
-4. **Impact**: the explosion happens, damage is applied and the terrain changes if needed.
-5. **Change of player**: the turn passes to the opponent, and the wind may change.
-6. **End**: the game ends when a tank has no hit points left. The other player wins.
+1. **Setup**: the terrain and the wind are generated, and the cannons are placed.
+2. **Aiming**: the player checks the wind, then sets angle and velocity.
+3. **Shot**: the shell is launched and follows its curve.
+4. **Impact**: the shell explodes. It digs a crater in the ground, or destroys a cannon.
+5. **Change of player**: if no cannon was hit, the turn passes to the opponent.
+6. **End of the match**: the owner of the destroyed cannon loses, even if they hit it
+   themselves. The other player gains one match.
+7. **Next match**: "Play again" starts a new match and keeps the count of matches won. At
+   three wins, the series is over.
 
 ## Information shown during a game
 
-| Information     | Use                                  |
-| --------------- | ------------------------------------ |
-| Active player   | Know whose turn it is                |
-| Hit points      | Follow the state of each tank        |
-| Wind            | Know its direction and strength      |
-| Angle           | Show and set the barrel's direction  |
-| Power           | Show and set the shot's strength    |
-| Selected weapon | Know which projectile will be used   |
+| Information   | Use                                            |
+| ------------- | ---------------------------------------------- |
+| Active player | Know whose turn it is                          |
+| Matches won   | Follow the series, such as "Red: 2 / Green: 3" |
+| Wind          | Know its direction and strength                |
+| Angle         | Show and set the barrel's direction            |
+| Velocity      | Show and set the shell's starting speed        |
+| Step          | Know how much each press changes a value       |
 
-## What the sources disagree on
+There are no points, so Bang! Bang! has no high scores and its page shows no score history.
 
-- **Hit points**: in the owner's description, tanks have hit points. MobyGames says the
-  first hit wins. The remake uses hit points.
-- **Weapons**: the description and Classic Reload list several. The two other pages mention
-  only a cannon and its cannonballs. The remake has several.
-- **Opponent**: the description speaks of two players only. Classic DOS Games says the
-  original can also be played against the computer. This is an open question.
+## Sounds
+
+A sound plays when a cannon fires, when a shell hits the ground and when a cannon explodes.
+A short jingle plays for a win.
+
+## Options of the original
+
+The original has a configuration window with the hit accuracy (fine, medium or coarse), and
+options for wind, craters ("divots") and a single player:
+
+![Configuration window: hit accuracy set to medium, wind and divots on, one player off](./bang-bang-images/original-configuration.png)
+
+Whether the remake offers these options is an
+[open question](../../decisions/2027-01-02-bang-bang-follow-up.md).
 
 ## Differences for the remake
 
 - As in Bow and arrow, the look is modern instead of the classic Windows style.
 - The game is playable on a smartphone, in landscape, as Bow and arrow is.
-
-The rules still to be settled are in the
-[decisions of 2027-01-02](../../decisions/2027-01-02-bang-bang.md).
 
 ## Stories
 
@@ -114,9 +131,15 @@ The rules still to be settled are in the
   destroy the terrain.
 - [MG-023](../../specifications/features/backlog/MG-023-allow-for-wind-in-bang-bang.md):
   allow for the wind.
-- [MG-024](../../specifications/features/backlog/MG-024-choose-a-bang-bang-shell.md): choose
-  a shell.
+- [MG-024](../../specifications/features/blocked/MG-024-choose-a-bang-bang-shell.md): choose
+  a shell (postponed).
 - [MG-025](../../specifications/features/blocked/MG-025-use-a-bang-bang-special-weapon.md):
-  use a special weapon (blocked until its effect is chosen).
+  use a special weapon (postponed).
 - [MG-026](../../specifications/features/backlog/MG-026-play-bang-bang-with-a-keyboard.md):
   play with a keyboard.
+- [MG-027](../../specifications/features/backlog/MG-027-hear-bang-bang-sound-effects.md):
+  hear sound effects.
+- [MG-028](../../specifications/features/backlog/MG-028-win-a-bang-bang-series.md): win a
+  series of matches.
+- [MG-029](../../specifications/features/blocked/MG-029-play-bang-bang-against-the-computer.md):
+  play against the computer (waiting for confirmation).

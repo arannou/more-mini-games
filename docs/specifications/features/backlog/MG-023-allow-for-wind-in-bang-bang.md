@@ -7,27 +7,29 @@
 
 As a player,
 I want to see the wind and have it push my shots,
-so that I have to adapt my aim to changing conditions.
+so that I have to adapt my aim to the conditions of each match.
 
 ## Context
 
-The wind has a direction and a strength, which both can change. A strong wind makes a
-shot harder to predict.
+The wind has a direction and a strength. Both change for each match, and a strong wind
+makes a shot harder to predict.
 
-Source: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md)
+Sources: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md) and
+[decisions of 2027-01-02](../../../decisions/2027-01-02-bang-bang.md), question 8
 
 ## Acceptance criteria
 
 - [ ] Given it is a player's turn, then the direction and strength of the wind are
   visible before they fire.
-- [ ] Given the wind blows to the right or left, when a projectile is in the air, then
-  it is pushed that way.
-- [ ] Given the same angle and power, when the wind is stronger, then the projectile is
+- [ ] Given the wind blows to the right or left, when a shell is in the air, then it is
+  pushed that way.
+- [ ] Given the same angle and velocity, when the wind is stronger, then the shell is
   pushed further.
-- [ ] Given there is no wind, then the projectile is not pushed to either side, and the
+- [ ] Given there is no wind, then the shell is not pushed to either side, and the
   display says so.
-- [ ] Given a projectile is in the air, then the wind does not change until it lands.
-- [ ] Given the wind changes, then the display shows the new wind before the next shot.
+- [ ] Given a match is being played, then the wind stays the same until the match ends.
+- [ ] Given a new match starts, then a new direction and strength are drawn at random
+  and shown.
 
 ## Constraints
 
@@ -37,10 +39,8 @@ Source: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md)
 ## Out of scope
 
 - Wind that changes with height or place.
-- Effects of the wind on tanks or terrain.
+- Effects of the wind on the cannons or terrain.
 
 ## Open questions
 
 - Depends on MG-021.
-- See the [decisions of 2027-01-02](../../../decisions/2027-01-02-bang-bang.md),
-  question 8.

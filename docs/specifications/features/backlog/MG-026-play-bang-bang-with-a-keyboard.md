@@ -6,29 +6,30 @@
 ## User story
 
 As a player who uses a keyboard,
-I want to aim, choose a weapon and fire with keys,
+I want to aim and fire with keys,
 so that I can play Bang! Bang! without a mouse or a touch screen.
 
 ## Context
 
-The description does not cover controls. Classic Reload says the original is played with
-the arrow keys, plus and minus, and Space. Bow and arrow can already be played with a
-keyboard (MG-013).
+The PDF description does not cover controls. Classic Reload says the original is played
+with the arrow keys, plus and minus, and Space. Bow and arrow can already be played with
+a keyboard (MG-013).
 
-Source: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md)
+Sources: [Bang! Bang! design](../../../functional/mini-games/bang-bang.md) and
+[decisions of 2027-01-02](../../../decisions/2027-01-02-bang-bang.md), question 6
 
 ## Acceptance criteria
 
 - [ ] Given it is a player's turn, when they press the Left or Right arrow key, then the
-  angle changes.
+  angle changes by the selected step.
 - [ ] Given it is a player's turn, when they press the Up or Down arrow key, then the
-  power goes up or down.
+  velocity goes up or down by the selected step.
 - [ ] Given an arrow key is held, then the value keeps changing until the key is
   released or the limit is reached.
+- [ ] Given it is a player's turn, then they can choose the step, 0.1, 1 or 10, with the
+  keyboard.
 - [ ] Given it is a player's turn, when they press Space, then the shot is fired.
-- [ ] Given several weapons are available (MG-024), then the player can choose one with
-  the keyboard.
-- [ ] Given a game is being played, when a player presses M or Escape, then the menu
+- [ ] Given a match is being played, when a player presses M or Escape, then the menu
   opens.
 - [ ] Given the game's detail page is open, then the keyboard controls are explained.
 
