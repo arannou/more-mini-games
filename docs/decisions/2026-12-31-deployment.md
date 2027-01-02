@@ -5,11 +5,15 @@ Related stories: MG-016 and MG-017. The reasons are in the
 "Answer:".
 
 The study also recommends buying a domain name before the first public release. That
-question is already in the advertising decisions of 2026-12-30 (question 8, pull
-request #8), so it is not repeated here.
+question is in the [advertising decisions](./2026-12-30-advertising.md), question 8. The
+owner answered on 2027-01-02: they will eventually use the default domain from Firebase.
 
 1. Which service should host the web version?
    Suggestion: Cloudflare, on its free plan.
+   Note of 2027-01-02: the default Firebase domain (`<project>.web.app`) comes with
+   Firebase Hosting, so using it means choosing Firebase here instead of Cloudflare. The
+   study's concern is its free traffic limit, which about 1,000 daily players could reach
+   in the worst case.
 
    Answer:
 
@@ -35,5 +39,7 @@ request #8), so it is not repeated here.
    such as `com.example.moreminigames`, and cannot be changed after publication. It is
    needed to add Capacitor (MG-016).
    Suggestion: choose the domain name first, then derive it from that.
+   Note of 2027-01-02: no domain purchase is planned. The identifier could be derived from
+   the Firebase address instead, once the Firebase project has its final name.
 
    Answer:
