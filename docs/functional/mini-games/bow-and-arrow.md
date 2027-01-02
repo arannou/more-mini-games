@@ -152,6 +152,6 @@ No target ever overlap another.
 ## Targets
 In level 1 and 2, red ballons move only up, at slow static speed. Once they reach the top, they are not visible for 2 seconds then appear again from the bottom, on the same X-axis.
 In level 2, yellow ballons move with the same logic but at different speeds.
-When a ballon is poped, it sprites becomes a flat ballon and slowly falls down.
+When a ballon is poped, it sprites becomes a flat ballon, narrow and wavy, that hangs vertically and slowly falls down.
 In level 3, butterfly bubbles are gdoing up and down, bouncing on the top and bottom borders of the playing area. When the bubble is popped, the bubble disapear and the butterfly flies away in top-right diagonal. 
 In level 4, slimes are movin from right to left at slow speed. When hit, they disappear.

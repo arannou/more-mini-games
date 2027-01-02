@@ -17,6 +17,18 @@ export interface SoundSettings {
   readonly volume: number;
 }
 
+/** The high scores of one game. */
+export interface GameScores {
+  /** Highest score kept when the game was launched, or 0. */
+  readonly best: number;
+  /**
+   * Call it when the player starts a new game. It returns a function to call
+   * with the score so far, whenever the player could stop there. Only the highest
+   * is kept, so a level that is played again does not add a second score.
+   */
+  startGame(): (score: number) => void;
+}
+
 export interface GameLaunchOptions {
   /** Empty element the game fills. The game must leave it empty when destroyed. */
   readonly container: HTMLElement;
@@ -24,6 +36,7 @@ export interface GameLaunchOptions {
   readonly onQuit: () => void;
   /** Must be respected by every sound the game makes. */
   readonly sound: SoundSettings;
+  readonly scores: GameScores;
 }
 
 /** Starts the game, or throws after cleaning up if it cannot start. */

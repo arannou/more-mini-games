@@ -1,5 +1,7 @@
 import { button, el } from '../dom';
 import type { GameDefinition, SoundSettings } from '../games/types';
+import type { DisplaySettings, Theme } from './display-settings';
+import { MAX_HIGH_SCORES, type HighScore } from './high-scores';
 
 export interface Screen {
   readonly element: HTMLElement;
@@ -46,6 +48,7 @@ export function collectionScreen(
 
 export function detailScreen(
   game: GameDefinition,
+  scores: readonly HighScore[],
   actions: { onBack: () => void; onPlay: () => void },
   error?: string,
 ): Screen {
@@ -81,20 +84,47 @@ export function detailScreen(
       button('back-button', 'All games', actions.onBack),
       heading,
       el('div', 'game-summary', picture, intro),
+      highScores(scores),
       controls,
     ),
     focusTarget: error ? play : heading,
   };
 }
 
+function highScores(scores: readonly HighScore[]): HTMLElement {
+  const section = el('section', 'high-scores', el('h2', '', 'High scores'));
+  if (scores.length === 0) {
+    section.append(el('p', '', `Your ${MAX_HIGH_SCORES} best scores will appear here.`));
+    return section;
+  }
+  const rows = scores.map(({ score, time }) => {
+    const date = el('time', '', new Date(time).toLocaleDateString('en', { dateStyle: 'medium' }));
+    date.dateTime = new Date(time).toISOString();
+    return el('tr', '', el('td', '', String(score)), el('td', '', date));
+  });
+  const headings = ['Score', 'Date'].map((label) => {
+    const heading = el('th', '', label);
+    heading.scope = 'col';
+    return heading;
+  });
+  section.append(el('table', '', el('thead', '', el('tr', '', ...headings)), el('tbody', '', ...rows)));
+  return section;
+}
+
 export function settingsScreen(
   sound: SoundSettings,
+  display: DisplaySettings,
   actions: {
     onBack: () => void;
     onSoundChange: (sound: SoundSettings) => void;
     /** The player has finished a change and may want to hear it. */
     onSoundChosen: () => void;
+    onDisplayChange: (display: DisplaySettings) => void;
+    /** The player has confirmed. */
+    onDeleteData: () => void;
   },
+  /** What came of deleting the data, if the player has just done so. */
+  deletion?: 'done' | 'failed',
 ): Screen {
   const heading = pageHeading('Settings');
 
@@ -125,6 +155,36 @@ export function settingsScreen(
   volume.addEventListener('input', save);
   volume.addEventListener('change', actions.onSoundChosen);
 
+  const themeOption = (theme: Theme, label: string): HTMLElement => {
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = 'theme';
+    radio.value = theme;
+    radio.checked = display.theme === theme;
+    // Only the option being selected reports a change, not the one it replaces.
+    radio.addEventListener('change', () => actions.onDisplayChange({ theme }));
+    return el('label', 'setting', radio, label);
+  };
+
+  const confirmation = deleteConfirmation(actions.onDeleteData);
+  const deleteButton = button('secondary-button', 'Delete my data', () => confirmation.showModal());
+  const data = el(
+    'section',
+    'settings-group',
+    el('h2', '', 'Data'),
+    el('p', '', 'Your settings and high scores are kept on this device only.'),
+    deleteButton,
+    confirmation,
+  );
+  if (deletion) {
+    const message = deletion === 'done' ? 'Your data was deleted.' : 'Your data could not be deleted from this device.';
+    const result = el('p', deletion === 'done' ? 'success' : 'error', message);
+    result.id = 'deletion-result';
+    // Read out with the button, which has the focus: a message already on a new page may not be.
+    deleteButton.setAttribute('aria-describedby', result.id);
+    data.append(result);
+  }
+
   return {
     element: el(
       'main',
@@ -138,9 +198,34 @@ export function settingsScreen(
         el('label', 'setting', mute, 'Mute'),
         el('div', 'setting', volumeLabel, volume, volumeValue),
       ),
+      el(
+        'section',
+        'settings-group',
+        el('h2', '', 'Display'),
+        el('fieldset', '', el('legend', '', 'Theme'), themeOption('device', 'Same as device'), themeOption('light', 'Light'), themeOption('dark', 'Dark')),
+      ),
+      data,
     ),
-    focusTarget: heading,
+    focusTarget: deletion ? deleteButton : heading,
   };
+}
+
+function deleteConfirmation(onConfirm: () => void): HTMLDialogElement {
+  const title = el('h2', '', 'Delete your data?');
+  title.id = 'delete-title';
+  const dialog = el('dialog', 'confirmation');
+  dialog.setAttribute('aria-labelledby', title.id);
+  dialog.append(
+    title,
+    el('p', '', 'This deletes the high scores of every game and resets your settings. It cannot be undone.'),
+    // First, so that it gets the focus.
+    button('primary-button', 'Keep my data', () => dialog.close()),
+    button('secondary-button', 'Delete', () => {
+      dialog.close();
+      onConfirm();
+    }),
+  );
+  return dialog;
 }
 
 export function loadingScreen(game: GameDefinition, onCancel: () => void): Screen {

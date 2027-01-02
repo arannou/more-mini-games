@@ -1,6 +1,6 @@
 # MG-009 — Manage notification preferences
 
-**Status:** Backlog
+**Status:** Blocked
 **Priority:** TBD
 
 ## User story
@@ -31,6 +31,12 @@ Source: [Product overview](../../../functional/product.md)
 ## Out of scope
 
 - Defining notification campaigns or schedules.
+
+## Blocker
+
+Not ready: the app sends no notifications for now
+([decisions of 2026-12-30](../../../decisions/2026-12-30-remaining-questions.md), question 2). To continue, the owner must decide
+which notifications the app sends, and answer the questions below.
 
 ## Open questions
 

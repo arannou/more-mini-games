@@ -31,6 +31,8 @@ const BUTTERFLY_DARK = 0x33203f;
 const BUBBLE_EDGE = 0x3f86ad;
 /** Distance in world units a butterfly travels up or down for each beat of its wings. */
 const FLAP_DISTANCE = 32;
+/** Segments on each side of a popped balloon. Enough for its waves to look smooth. */
+const POPPED_STEPS = 24;
 const WOOD = 0x8a5a2b;
 const DARK_WOOD = 0x5d3a1a;
 const SKIN = 0xf0c39a;
@@ -114,10 +116,6 @@ export class LevelScene extends Scene {
     g.fillStyle(0x9ccf95).fillEllipse(240, height + 20, 760, 210, 64);
     g.fillStyle(0x86c17f).fillEllipse(800, height + 25, 800, 260, 64);
     g.fillStyle(0x66ab5e).fillEllipse(430, height + 45, 1500, 150, 64);
-
-    // The mast that carries the archer's platform.
-    g.fillStyle(DARK_WOOD).fillRect(ARCHER_X - 9, 0, 18, height + 1);
-    g.fillStyle(WOOD).fillRect(ARCHER_X - 6, 0, 8, height + 1);
   }
 
   private drawBalloon({ x, y, status, color }: Readonly<Balloon>): void {
@@ -134,15 +132,26 @@ export class LevelScene extends Scene {
       g.fillStyle(WHITE, 0.55).fillEllipse(x - 8, y - 10, 8, 14);
       if (color === 'yellow') this.drawCross(x, y, 9, 11, 5);
     } else if (status === 'falling') {
-      // A flat, crumpled skin trailing its string.
+      this.drawPoppedSkin(x, y, 0, shade);
+      this.drawPoppedSkin(x, y, 1.75, skin);
       g.lineStyle(1.5, STEEL, 0.8);
-      g.lineBetween(x + 12, y - 2, x + 7, y - 14);
-      g.lineBetween(x + 7, y - 14, x + 12, y - 25);
-      g.fillStyle(shade).fillEllipse(x, y + 2, 34, 9);
-      g.fillStyle(skin).fillEllipse(x - 7, y, 19, 8).fillEllipse(x + 8, y + 1, 14, 6);
-      g.fillStyle(shade).fillTriangle(x + 9, y, x + 17, y - 5, x + 16, y + 3);
-      if (color === 'yellow') this.drawCross(x - 3, y + 1, 8, 4, 2.5);
+      g.lineBetween(x, y + 16, x + 3, y + 21).lineBetween(x + 3, y + 21, x, y + 26);
+      if (color === 'yellow') this.drawCross(x + 2.5, y - 14, 3.5, 4, 2);
     }
+  }
+
+  /** An empty balloon hanging straight down: a narrow, wavy strip that thins out towards its string. */
+  private drawPoppedSkin(x: number, y: number, inset: number, color: number): void {
+    const g = this.actors.fillStyle(color).beginPath();
+    // Down the left side, then back up the right one.
+    for (let index = 0; index <= 2 * POPPED_STEPS + 1; index += 1) {
+      const side = index <= POPPED_STEPS ? -1 : 1;
+      const down = (side < 0 ? index : 2 * POPPED_STEPS + 1 - index) / POPPED_STEPS;
+      const middle = x + 3.5 * Math.sin(down * 5 * Math.PI) * (1 - down / 2);
+      const halfWidth = 7.5 * Math.sqrt(Math.min(1, down * 6)) * (1 - 0.75 * down);
+      g.lineTo(middle + side * Math.max(0, halfWidth - inset), y + inset - 26 + down * (43 - 2 * inset));
+    }
+    g.closePath().fillPath();
   }
 
   private drawBubble({ x, y, status }: Readonly<Bubble>, index: number): void {

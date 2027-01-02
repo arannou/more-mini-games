@@ -3,11 +3,12 @@ import { DEFAULT_SOUND_SETTINGS, createSoundSettingsStore, parseSoundSettings } 
 
 afterEach(() => vi.restoreAllMocks());
 
-function memoryStorage(): Pick<Storage, 'getItem' | 'setItem'> {
+function memoryStorage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
   const items = new Map<string, string>();
   return {
     getItem: (key) => items.get(key) ?? null,
     setItem: (key, value) => void items.set(key, value),
+    removeItem: (key) => void items.delete(key),
   };
 }
 
@@ -36,6 +37,15 @@ describe('createSoundSettingsStore', () => {
     const storage = memoryStorage();
     createSoundSettingsStore(() => storage).set({ muted: true, volume: 10 });
     expect(createSoundSettingsStore(() => storage).get()).toEqual({ muted: true, volume: 10 });
+  });
+
+  it('goes back to the default once cleared', () => {
+    const storage = memoryStorage();
+    const store = createSoundSettingsStore(() => storage);
+    store.set({ muted: true, volume: 10 });
+    expect(store.clear()).toBe(true);
+    expect(store.get()).toEqual(DEFAULT_SOUND_SETTINGS);
+    expect(createSoundSettingsStore(() => storage).get()).toEqual(DEFAULT_SOUND_SETTINGS);
   });
 
   it('keeps settings in memory when storage is blocked', () => {

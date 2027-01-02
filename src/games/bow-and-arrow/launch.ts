@@ -22,7 +22,7 @@ interface StageSize {
   readonly worldHeight: number;
 }
 
-export function launch({ container, onQuit, sound }: GameLaunchOptions): GameHandle {
+export function launch({ container, onQuit, sound, scores }: GameLaunchOptions): GameHandle {
   const useTouch = window.matchMedia('(pointer: coarse)').matches;
   // On an upright phone, the style sheet turns the game a quarter turn clockwise.
   const upright = window.matchMedia('(orientation: portrait)');
@@ -33,6 +33,8 @@ export function launch({ container, onQuit, sound }: GameLaunchOptions): GameHan
   container.append(view.root);
   let stageSize = fitStage(view);
   let level = new Level(stageSize.worldHeight);
+  let recordScore = scores.startGame();
+  let { best } = scores;
 
   const sounds = createGameSounds(sound, signal);
 
@@ -46,6 +48,7 @@ export function launch({ container, onQuit, sound }: GameLaunchOptions): GameHan
     },
     onRestart: () => {
       level = new Level(stageSize.worldHeight);
+      recordScore = scores.startGame();
     },
     onQuit,
   });
@@ -85,9 +88,12 @@ export function launch({ container, onQuit, sound }: GameLaunchOptions): GameHan
       level.update(seconds);
     }
     sounds.update(level, dialog.isOpen);
-    view.update(level);
+    // Not kept yet: a penalty may still lower the score.
+    view.update(level, Math.max(best, level.score));
     if (level.phase !== 'playing' && !dialog.isOpen) {
       controls.reset();
+      recordScore(level.score);
+      best = Math.max(best, level.score);
       dialog.openResult(level);
     }
   };
@@ -131,7 +137,7 @@ export function launch({ container, onQuit, sound }: GameLaunchOptions): GameHan
   };
 
   try {
-    view.update(level);
+    view.update(level, best);
     game = new Game({
       type: AUTO,
       parent: view.stage,

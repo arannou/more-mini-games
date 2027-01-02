@@ -8,11 +8,13 @@ export interface SoundSettingsStore {
   get(): SoundSettings;
   /** Applies until the page closes, and later too if the device can store it. */
   set(settings: SoundSettings): void;
+  /** Goes back to the default. Returns false if the device could not delete the stored settings. */
+  clear(): boolean;
 }
 
 /** @param getStorage May throw, as reading `window.localStorage` does when the browser blocks it. */
 export function createSoundSettingsStore(
-  getStorage: () => Pick<Storage, 'getItem' | 'setItem'> = () => window.localStorage,
+  getStorage: () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> = () => window.localStorage,
 ): SoundSettingsStore {
   let settings = DEFAULT_SOUND_SETTINGS;
   try {
@@ -28,6 +30,16 @@ export function createSoundSettingsStore(
         getStorage().setItem(STORAGE_KEY, JSON.stringify(newSettings));
       } catch (error) {
         console.warn('Could not save the sound settings', error);
+      }
+    },
+    clear: () => {
+      settings = DEFAULT_SOUND_SETTINGS;
+      try {
+        getStorage().removeItem(STORAGE_KEY);
+        return true;
+      } catch (error) {
+        console.warn('Could not delete the sound settings', error);
+        return false;
       }
     },
   };
