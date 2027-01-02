@@ -84,7 +84,7 @@ export function detailScreen(
       button('back-button', 'All games', actions.onBack),
       heading,
       el('div', 'game-summary', picture, intro),
-      highScores(scores),
+      ...(game.hasHighScores === false ? [] : [highScores(scores)]),
       controls,
     ),
     focusTarget: error ? play : heading,

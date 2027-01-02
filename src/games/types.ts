@@ -60,6 +60,8 @@ export interface GameDefinition {
     readonly height: number;
   };
   readonly controls: readonly ControlScheme[];
+  /** False for a game without points, whose page then shows no scores. True if missing. */
+  readonly hasHighScores?: boolean;
   /** Fetches the game code. */
   readonly load: () => Promise<LaunchGame>;
 }

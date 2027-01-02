@@ -5,10 +5,15 @@ packaged for iOS and Android with Capacitor.
 
 ## Current state
 
-The web app runs in the browser, with one playable game: levels 1 to 3 of
-Bow and arrow, played with a mouse, a keyboard or a touch screen. It has sound
-effects, and the settings let the player mute them, change the volume, or choose a
-light or dark theme for the collection. These settings and the five highest scores
+The web app runs in the browser, with two playable games:
+
+- Bow and arrow: levels 1 to 3, with sound effects, played with a mouse, a keyboard or
+  a touch screen.
+- Bang! Bang!: a match between two players on the same device, played with a mouse or a
+  touch screen.
+
+It has settings that let the player mute the sound, change the volume, or choose
+a light or dark theme for the collection. These settings and the five highest scores
 are kept on the device, and the player can delete them. No Capacitor platform is
 configured yet, so there is no iOS or Android build.
 

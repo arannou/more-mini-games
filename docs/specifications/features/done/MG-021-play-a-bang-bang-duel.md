@@ -1,6 +1,6 @@
 # MG-021 — Play a Bang! Bang! duel
 
-**Status:** Backlog
+**Status:** Done
 **Priority:** TBD
 
 ## User story
@@ -21,38 +21,38 @@ and 11
 
 ## Acceptance criteria
 
-- [ ] Given the game collection is open, then Bang! Bang! has an icon and a detail page
+- [x] Given the game collection is open, then Bang! Bang! has an icon and a detail page
   with its title, an in-game picture, a synopsis, its controls and a Play action.
-- [ ] Given a match starts, then a terrain of hills and valleys is generated, with a red
+- [x] Given a match starts, then a terrain of hills and valleys is generated, with a red
   cannon at one end and a green cannon at the other.
-- [ ] Given two matches are started, then their terrains are different.
-- [ ] Given it is a player's turn, then a fire control names their cannon and shows its
+- [x] Given two matches are started, then their terrains are different.
+- [x] Given it is a player's turn, then a fire control names their cannon and shows its
   angle, its velocity, the step and a "Fire!" button.
-- [ ] Given a step of 0.1, 1 or 10 is selected, when the player presses plus or minus
+- [x] Given a step of 0.1, 1 or 10 is selected, when the player presses plus or minus
   next to the angle or velocity, then that value changes by the step, within its limits.
-- [ ] Given the angle changes, then the barrel of the active cannon turns to match.
-- [ ] Given the angle is unchanged, when a shot is fired with more velocity, then the
+- [x] Given the angle changes, then the barrel of the active cannon turns to match.
+- [x] Given the angle is unchanged, when a shot is fired with more velocity, then the
   shell leaves faster.
-- [ ] Given a player fires, then the shell follows a curve bent by gravity, and no other
+- [x] Given a player fires, then the shell follows a curve bent by gravity, and no other
   shot can be fired until the turn ends.
-- [ ] Given a shell touches the terrain, then it explodes there and both cannons are
+- [x] Given a shell touches the terrain, then it explodes there and both cannons are
   unharmed.
-- [ ] Given a shell leaves the play area by the left or right side, then the shot is a
+- [x] Given a shell leaves the play area by the left or right side, then the shot is a
   miss.
-- [ ] Given a shot has hit no cannon, then the turn passes to the other player.
-- [ ] Given a player's second or later turn in a match, then their fire control shows
+- [x] Given a shot has hit no cannon, then the turn passes to the other player.
+- [x] Given a player's second or later turn in a match, then their fire control shows
   the angle and velocity of their last shot.
-- [ ] Given a shell hits a cannon, then that cannon is visibly destroyed and the match
+- [x] Given a shell hits a cannon, then that cannon is visibly destroyed and the match
   ends.
-- [ ] Given a player hits the other cannon, then they win the match. Given they hit
+- [x] Given a player hits the other cannon, then they win the match. Given they hit
   their own, then the other player wins.
-- [ ] Given a match has ended, then the winner is shown and a "Play again" button starts
+- [x] Given a match has ended, then the winner is shown and a "Play again" button starts
   a new match.
-- [ ] Given a game is being played, then an in-game menu lets the player quit, with a
+- [x] Given a game is being played, then an in-game menu lets the player quit, with a
   confirmation.
-- [ ] Given the game is played on a smartphone, then it is shown in landscape and every
+- [x] Given the game is played on a smartphone, then it is shown in landscape and every
   action can be done by touch.
-- [ ] Given the game is played on a computer, then every action can be done with a
+- [x] Given the game is played on a computer, then every action can be done with a
   mouse.
 
 ## Constraints
