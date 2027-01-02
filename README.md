@@ -53,6 +53,11 @@ When they pass, it builds the web app. The result can be downloaded for 30 days 
 the run's page, as `web`. To try it, unzip it into `dist` and run `npx vite preview`:
 opening `index.html` directly does not work.
 
+The same workflow publishes the web app on Firebase Hosting: a test address for each pull
+request, and the public site after each merge into `main`. This stays off until the
+Firebase project is set up. See
+[Publishing the web version](./docs/technical/web-publishing.md).
+
 To add a game, describe it with a `GameDefinition` and list it in
 `src/games/registry.ts`. See the
 [architecture notes](./docs/technical/architecture.md).
