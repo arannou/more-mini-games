@@ -21,7 +21,7 @@ Each game are independant and can be developped and enhanced in parallel. More c
 - Example: this is just a test game for dev purposes, it does nothing
 - Bow and arrow
 - Where is your country
-- bangbang
+- [Bang! Bang!](./mini-games/bang-bang.md)
 - train of thought 
 - trouble brewing
 
