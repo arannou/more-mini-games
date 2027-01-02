@@ -1,7 +1,7 @@
-# Decisions — Train of Thought (2027-01-02)
+# Decisions — Right Garage (2027-01-02)
 
-Related stories: MG-032 to MG-037. The game is described in the
-[Train of Thought design](../functional/mini-games/train-of-thought.md). Write after
+Related stories: MG-032 to MG-038. The game is described in the
+[Right Garage design](../functional/mini-games/right-garage.md). Write after
 "Answer:".
 
 The questions speak of trains and stations, as the PDF does. With these answers, the owner
@@ -59,4 +59,10 @@ also asked for cars going to their garages instead, which the stories now use.
    Suggestion: choose our own name before the game is published, and keep "Train of Thought" as a
    working name until then.
 
-   Answer: Yes, the remake gets its own name. The name is still to be chosen.
+   Answer: Yes, the remake gets its own name. It is called "Right Garage".
+
+10. MG-038: should the game show a symbol with each color, for color-blind players?
+    Suggestion: yes, always.
+
+    Answer: The color-blind mode can be turned on in the settings. (Our reading: it is off
+    until the player turns it on.)

@@ -1,15 +1,14 @@
-# Train of Thought mini-game
+# Right Garage mini-game
 
 This is a remake of the Lumosity game Train of Thought. In the remake, cars drive to their
-garages instead of trains to stations. "Train of Thought" is only a working name: the owner
-will choose another one before the game is published.
+garages instead of trains to stations.
 
 ## Sources
 
 When they differ, the first source in this list wins.
 
 1. The owner's answers of 2027-01-02, in the
-   [decisions](../../decisions/2027-01-02-train-of-thought.md).
+   [decisions](../../decisions/2027-01-02-right-garage.md).
 2. The owner's game description (PDF, in French), received on 2027-01-02.
 3. The Lumosity help pages on [levels and scores](https://help.lumosity.com/hc/en-us/articles/12838545894807-Train-of-Thought)
    and [controls](https://help.lumosity.com/hc/en-us/articles/204342300-How-do-I-direct-the-trains-in-Train-of-Thought),
@@ -123,7 +122,8 @@ wrong one. A short jingle plays when a level is completed.
 
 - Cars and garages replace trains and stations.
 - The pictures, sounds and networks are made for this project, not copied from Lumosity.
-- A symbol goes with each color, so that the game does not depend on color alone.
+- A color-blind mode, off by default, adds a symbol to each color. The player turns it on in
+  the settings of the collection.
 - The game is playable on a smartphone, in landscape, as the other games are.
 - In a web browser, the game is played with the mouse. It cannot be played with a keyboard.
 
@@ -141,3 +141,5 @@ wrong one. A short jingle plays when a level is completed.
   play the sublevels of level 14.
 - [MG-037](../../specifications/features/backlog/MG-037-hear-car-and-junction-sounds.md):
   hear sound effects.
+- [MG-038](../../specifications/features/backlog/MG-038-turn-on-color-blind-mode.md):
+  turn on the color-blind mode.

@@ -1,4 +1,4 @@
-# MG-033 — Progress through Train of Thought levels
+# MG-033 — Progress through Right Garage levels
 
 **Status:** Backlog
 **Priority:** TBD
@@ -14,8 +14,8 @@ so that the game stays challenging as I improve.
 The game has 14 levels. They bring more garages, more cars and a faster pace, and allow
 fewer mistakes at the end. This story covers levels 1 to 13 with one-color cars.
 
-Sources: [Train of Thought design](../../../functional/mini-games/train-of-thought.md) and
-[decisions](../../../decisions/2027-01-02-train-of-thought.md)
+Sources: [Right Garage design](../../../functional/mini-games/right-garage.md) and
+[decisions](../../../decisions/2027-01-02-right-garage.md)
 
 ## Acceptance criteria
 

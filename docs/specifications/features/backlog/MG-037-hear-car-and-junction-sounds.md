@@ -14,8 +14,8 @@ so that I can follow several cars without looking at all of them.
 The other games have sound effects made for the project (MG-020 and MG-027), and the settings
 let the player mute them or change the volume (MG-008).
 
-Sources: [Train of Thought design](../../../functional/mini-games/train-of-thought.md) and
-[decisions](../../../decisions/2027-01-02-train-of-thought.md), question 8
+Sources: [Right Garage design](../../../functional/mini-games/right-garage.md) and
+[decisions](../../../decisions/2027-01-02-right-garage.md), question 8
 
 ## Acceptance criteria
 

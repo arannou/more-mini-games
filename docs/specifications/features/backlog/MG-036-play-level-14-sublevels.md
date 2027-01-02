@@ -1,4 +1,4 @@
-# MG-036 — Play Train of Thought level 14
+# MG-036 — Play Right Garage level 14
 
 **Status:** Backlog
 **Priority:** TBD
@@ -14,8 +14,8 @@ so that I can keep improving at the highest level.
 Level 14 is the last one. Its sublevels continue the progression, with up to 90 cars in a
 round.
 
-Sources: [Train of Thought design](../../../functional/mini-games/train-of-thought.md) and
-[decisions](../../../decisions/2027-01-02-train-of-thought.md)
+Sources: [Right Garage design](../../../functional/mini-games/right-garage.md) and
+[decisions](../../../decisions/2027-01-02-right-garage.md)
 
 ## Acceptance criteria
 

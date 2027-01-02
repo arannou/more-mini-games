@@ -14,8 +14,8 @@ so that the difficulty follows how I am playing.
 The pace changes during a round. Lumosity describes it as the time between two departures,
 so this story changes how often cars enter, not how fast they move.
 
-Sources: [Train of Thought design](../../../functional/mini-games/train-of-thought.md) and
-[decisions](../../../decisions/2027-01-02-train-of-thought.md)
+Sources: [Right Garage design](../../../functional/mini-games/right-garage.md) and
+[decisions](../../../decisions/2027-01-02-right-garage.md)
 
 ## Acceptance criteria
 

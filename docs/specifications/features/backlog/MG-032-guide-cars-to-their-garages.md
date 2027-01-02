@@ -11,16 +11,16 @@ so that I can bring each car to the garage of its color.
 
 ## Context
 
-This story is the first playable version of Train of Thought: one round of level 1. The other
-Train of Thought stories build on it. In this remake, cars and garages replace the trains and
-stations of the original, and "Train of Thought" is only a working name.
+This story is the first playable version of Right Garage: one round of level 1. The other
+Right Garage stories build on it. In this remake, cars and garages replace the trains and
+stations of the original, Lumosity's Train of Thought.
 
-Sources: [Train of Thought design](../../../functional/mini-games/train-of-thought.md) and
-[decisions](../../../decisions/2027-01-02-train-of-thought.md)
+Sources: [Right Garage design](../../../functional/mini-games/right-garage.md) and
+[decisions](../../../decisions/2027-01-02-right-garage.md)
 
 ## Acceptance criteria
 
-- [ ] Given the game collection is open, then Train of Thought has an icon and a detail page
+- [ ] Given the game collection is open, then Right Garage has an icon and a detail page
   with its title, an in-game picture, a synopsis, its controls, its high scores and a Play
   action.
 - [ ] Given a round starts, then a network is shown with an entrance, junctions and 3 garages
@@ -55,7 +55,8 @@ Sources: [Train of Thought design](../../../functional/mini-games/train-of-thoug
 
 ## Constraints
 
-- Cars, garages and correct or wrong arrivals must not be told apart by color alone.
+- Garage colors are easy to tell apart, including at the smallest supported size.
+- Correct and wrong arrivals must not be told apart by color alone.
 - The whole network stays visible at every supported screen shape.
 - Junctions are large enough and far enough apart to be tapped with a thumb.
 - Cars never overlap or block each other.
@@ -65,9 +66,8 @@ Sources: [Train of Thought design](../../../functional/mini-games/train-of-thoug
 
 - Other levels (MG-033), two-color cars (MG-034) and a changing pace (MG-035).
 - Keyboard controls: the owner chose mouse and touch only.
-- Sounds (MG-037).
+- Sounds (MG-037) and the color-blind mode (MG-038).
 
 ## Open questions
 
-- The name of the game: [decisions](../../../decisions/2027-01-02-train-of-thought.md),
-  question 9.
+- None.

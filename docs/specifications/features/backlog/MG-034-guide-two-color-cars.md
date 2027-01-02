@@ -14,8 +14,8 @@ so that the advanced levels bring a new difficulty.
 From level 8, the destination of some cars is a combination of two colors instead of a
 single one.
 
-Sources: [Train of Thought design](../../../functional/mini-games/train-of-thought.md) and
-[decisions](../../../decisions/2027-01-02-train-of-thought.md)
+Sources: [Right Garage design](../../../functional/mini-games/right-garage.md) and
+[decisions](../../../decisions/2027-01-02-right-garage.md)
 
 ## Acceptance criteria
 
@@ -36,11 +36,11 @@ Sources: [Train of Thought design](../../../functional/mini-games/train-of-thoug
 
 - Both colors of a car stay recognizable while it moves, on the smallest supported
   smartphone.
-- Combinations must not be told apart by color alone.
 
 ## Out of scope
 
 - Cars or garages with more than two colors.
+- Symbols for the color-blind mode (MG-038).
 
 ## Open questions
 
